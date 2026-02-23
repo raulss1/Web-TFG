@@ -83,13 +83,13 @@ export class HttpService {
   }
 
   getUserTicket(ticket_uuid: string): Observable<Ticket>{
-    const api_url = `${this.api_provider}my-tickets/ticketdetail/${ticket_uuid}`;
+    const api_url = `${this.api_provider}my-tickets/ticketdetail/${ticket_uuid}/`;
 
     return this.http.get<Ticket>(api_url, {withCredentials: true});
   }
 
   deleteUserTicket(ticket_uuid: string){
-    const api_url = `${this.api_provider}delete/${ticket_uuid}`;
+    const api_url = `${this.api_provider}delete/${ticket_uuid}/`;
 
     return this.http.delete(api_url, {withCredentials: true});
   }
@@ -121,6 +121,22 @@ export class HttpService {
     const api_url = `${this.api_provider}registration/verify-email/`;
 
     return this.http.post(api_url, { key: key });
+  }
+
+  get_expenses_per_month(year: number): Observable<Ticket[]>{
+    const api_url = `${this.api_provider}getExpensesMonth/`;
+
+    const body = { year: year }; 
+
+    return this.http.post<Ticket[]>(api_url, body, { withCredentials: true });
+  }
+
+  get_expenses_per_company(year: number): Observable<Ticket[]>{
+    const api_url = `${this.api_provider}getExpensesCompany/`;
+
+    const body = { year: year }; 
+
+    return this.http.post<Ticket[]>(api_url, body, { withCredentials: true });
   }
 
   // saber el valor actual del usuario sin suscribirse
