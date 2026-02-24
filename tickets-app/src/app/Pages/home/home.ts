@@ -6,7 +6,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [MenuComponent, HeaderComponent, CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
