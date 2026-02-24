@@ -21,7 +21,7 @@ export class LoginPage {
   onLogin(){
     this.http.login(this.username, this.password).subscribe({
       next: (res) => {
-        this.router.navigate(['/dashboard'])
+        this.router.navigate([''])
       },
       error: (err) => {
         alert('Usuario o contraseña incorrectos');

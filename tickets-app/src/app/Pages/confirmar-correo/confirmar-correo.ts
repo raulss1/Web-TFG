@@ -28,7 +28,7 @@ export class ConfirmarCorreoPage implements OnInit {
         next: (res) => {
           this.mensaje = '¡Correo confirmado con éxito! Redirigiendo...';
           this.status = 'success';
-          setTimeout(() => this.router.navigate(['/dashboard']), 2000);
+          setTimeout(() => this.router.navigate(['/login']), 2000);
         },
         error: (err) => {
           this.mensaje = 'El enlace es inválido o ya ha expirado.';

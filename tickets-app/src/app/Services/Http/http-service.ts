@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, BehaviorSubject, tap } from 'rxjs';
+import { Observable, BehaviorSubject, tap, of } from 'rxjs';
 import { Ticket, UserData } from '../../Models/interfaces';
 import Cookies from 'js-cookie';
+import { catchError, map } from 'rxjs/operators';
 
 // Definimos una interfaz auxiliar para la respuesta del Login de dj-rest-auth
 // Normalmente devuelve: { key: '...', user: { ... } } o tokens + user
@@ -137,6 +138,16 @@ export class HttpService {
     const body = { year: year }; 
 
     return this.http.post<Ticket[]>(api_url, body, { withCredentials: true });
+  }
+
+  verify_session(): Observable<boolean> {
+    // dj-rest-auth usa este endpoint por defecto para devolver los datos del usuario logueado
+    const api_url = `${this.api_provider}authentication/user/`; 
+
+    return this.http.get(api_url, { withCredentials: true }).pipe(
+      map(() => true), // Si Django responde 200 OK, devolvemos true (está logueado)
+      catchError(() => of(false)) // Si Django responde error (ej. 401), devolvemos false
+    );
   }
 
   // saber el valor actual del usuario sin suscribirse
