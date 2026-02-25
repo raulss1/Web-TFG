@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../../Components/header/header';
 import { MenuComponent } from '../../Components/menu/menu';
 import Swal from 'sweetalert2';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-ticket-num',
@@ -17,7 +18,8 @@ export class TicketNumPage implements OnInit {
 
   ticketResult: Ticket | null = null;
   isLoading: boolean = true;
-  id: string = ''
+  id: string = '';
+  isZoomed: boolean = false;
 
   constructor(private http: HttpService, private route: ActivatedRoute, private router: Router,private cdr: ChangeDetectorRef){}
 
@@ -65,5 +67,23 @@ export class TicketNumPage implements OnInit {
       });
     }
   });
+  }
+
+  export_to_excel(){
+  
+      if (!this.ticketResult) {
+        alert("No hay datos para exportar.");
+        return;
+      }
+  
+      const worksheet = XLSX.utils.json_to_sheet([this.ticketResult]);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Ticket');
+  
+      XLSX.writeFile(workbook, 'Resumen_Ticket.xlsx');
+  }
+
+  toggleZoom() {
+    this.isZoomed = !this.isZoomed;
   }
 }

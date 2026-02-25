@@ -5,6 +5,7 @@
   --text-color: #ffffff;
   --brand-cyan: #00f2ff;
   --input-bg: rgba(255, 255, 255, 0.05);
+  --brand-green: #19ff34;
 }
 
 .content {
@@ -227,15 +228,108 @@
 }
 
 .btn-delete {
-    background: #e10303;
-    color: #e74c3c;
-    border: 1px solid #e74c3c;
+    display: inline-flex;     /* Coloca el contenido en fila */
+    align-items: center;      /* Los centra verticalmente para que no queden cojos */
+    gap: 8px;
+    background: transparent;
+    color: #ff0000;
+    border: 1px solid #ff0000;
     padding: 6px 12px;
     border-radius: 4px;
     transition: all 0.2s;
 }
 
 .btn-delete:hover {
-    background: #e74c3c;
+    border: 1px solid #ff8c7f;
+    color: #ff8c7f;
+}
+
+.btn-third {
+    display: inline-flex;     /* Coloca el contenido en fila */
+    align-items: center;      /* Los centra verticalmente para que no queden cojos */
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--brand-green);
+    color: var(--brand-green);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-third:hover {
+    border: 1px solid #73ff83;
+    color: #73ff83;
+}
+
+.buttons{
+  display: flex;
+  justify-content: end;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Indicador visual de que la imagen original se puede ampliar */
+.zoomable-image {
+    cursor: zoom-in;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.zoomable-image:hover {
+    transform: scale(1.02);
+}
+
+/* El fondo oscuro del modal */
+.zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000; /* Asegura que tape el menú lateral y la cabecera */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px); /* Toque moderno: difumina el fondo */
+}
+
+/* Contenedor de la imagen ampliada */
+.zoom-content {
+    position: relative;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+/* La imagen ampliada en sí */
+.zoom-content img {
+    max-width: 100%;
+    max-height: 90vh; /* Nunca será más alta que la pantalla */
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Botón flotante para cerrar */
+.close-zoom-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #FF3B30;
     color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+}
+
+.close-zoom-btn:hover {
+    background: #d32f2f;
 }

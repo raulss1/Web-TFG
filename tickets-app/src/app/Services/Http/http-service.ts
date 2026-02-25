@@ -101,8 +101,8 @@ export class HttpService {
     return this.http.get<UserData>(api_url, {withCredentials: true});
   }
 
-  refreshToken() {
-    const api_url = `${this.api_provider}token/refresh/`;
+  refreshToken(): Observable<any> {
+    const api_url = `${this.api_provider}authentication/token/refresh/`;
     
     return this.http.post(api_url, {}, { withCredentials: true });
   }

@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { HttpService } from './Services/Http/http-service';
 
 @Component({
   selector: 'app-root',

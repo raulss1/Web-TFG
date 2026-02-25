@@ -42,7 +42,10 @@
       <div class="results-card" *ngIf="ticketResult">
         <div class="results-header">
             <h3>Ticket Procesado</h3>
-            <button class="btn-secondary" (click)="resetForm()">Subir otro</button>
+            <div class="buttons">
+                <button class="btn-secondary" (click)="resetForm()">Subir otro</button>
+                <button class="btn-third" (click)="export_to_excel()">Exportar a excel</button>
+            </div>
         </div>
 
         <div class="results-grid">

@@ -5,6 +5,7 @@
   --brand-cyan: #00f2ff;
   --card-bg: rgba(255, 255, 255, 0.05);
   --card-hover-bg: rgba(255, 255, 255, 0.1);
+  --brand-green: #19ff34;
 }
 
 /* --- ESTRUCTURA PRINCIPAL (Igual que TicketExtract) --- */
@@ -203,6 +204,30 @@
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
+}
+
+.btn-third {
+    background: transparent;
+    color: var(--brand-green);
+    border: 1px solid var(--brand-green);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-third:hover {
+    border: 1px solid #73ff83;
+    color: #73ff83
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
 }
 
 @keyframes spin {

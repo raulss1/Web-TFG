@@ -4,6 +4,7 @@ import { MenuComponent } from '../../Components/menu/menu';
 import { HttpService } from '../../Services/Http/http-service';
 import { Ticket } from '../../Models/interfaces';
 import { CommonModule } from '@angular/common';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-ticket-extract',
@@ -62,4 +63,17 @@ export class TicketExtractPage {
     this.ticketResult = null;
   }
 
+  export_to_excel(){
+
+    if (!this.ticketResult) {
+      alert("No hay datos para exportar.");
+      return;
+    }
+
+    const worksheet = XLSX.utils.json_to_sheet([this.ticketResult]);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Ticket');
+
+    XLSX.writeFile(workbook, 'Resumen_Ticket.xlsx');
+  }
 }

@@ -7,7 +7,12 @@
     
     <div class="history-container">
       
-      <h2 class="page-title">Historial de Tickets</h2>
+      <div class="header">
+        <h2 class="page-title">Historial de Tickets</h2>
+        <button class="btn-third" (click)="export_to_excel()">
+          Exportar todo a excel
+        </button>
+      </div>
 
       <div class="loading-state" *ngIf="isLoading">
         <div class="spinner"></div>
@@ -17,7 +22,7 @@
       <div class="empty-state" *ngIf="!isLoading && tickets.length === 0">
         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
         <p>No tienes tickets guardados aún.</p>
-        <button class="btn-primary-small">Subir mi primer ticket</button>
+        <button class="btn-primary-small" routerLink="/UploadTicket">Subir mi primer ticket</button>
       </div>
 
       <div class="cards-grid" *ngIf="!isLoading && tickets.length > 0">
@@ -41,7 +46,7 @@
                     </div>
                     </div>
 
-                <button class="btn-card-action" [routerLink]="['/ticket', ticket.uuid]">
+                <button class="btn-card-action" [routerLink]="['/history/ticket', ticket.uuid]">
                     Ver Detalles
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </button>

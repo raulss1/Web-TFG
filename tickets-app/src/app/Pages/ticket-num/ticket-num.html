@@ -15,9 +15,20 @@
       <div class="results-card" *ngIf="ticketResult">
         <div class="results-header">
             <h3>Ticket Cargado</h3>
-            <button class="btn-delete" (click)="deleteTicket()" title="Eliminar ticket">
-                <span class="icon-trash">🗑️</span> Borrar
-            </button>
+            <div class="buttons">
+                <button class="btn-delete" (click)="deleteTicket()" title="Eliminar ticket">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="#FF3B30">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                    Borrar
+                </button>
+                <button class="btn-third" (click)="export_to_excel()" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1.8 14.8L10 13.6l-2.2 3.2H6l3.3-4.6L6 7.8h1.8l2.2 3.2 2.2-3.2h1.8l-3.3 4.4 3.3 4.6h-1.8zM13 9V3.5L18.5 9H13z"/>
+                    </svg>
+                    Exportar a Excel
+                </button>
+            </div>
         </div>
 
         <div class="results-grid">
@@ -62,9 +73,27 @@
                 </div>
             </div>
 
-            <div class="ticket-image-final">
-                <p>Imagen Analizada:</p>
-                <img [src]="ticketResult.image" alt="Ticket Procesado">
+            <div class="image-preview-container ticket-image-final" *ngIf="ticketResult">
+                Imagen Analizada
+                <img [src]="ticketResult.image" 
+                    alt="Ticket" 
+                    class="zoomable-image" 
+                    (click)="toggleZoom()">
+            </div>
+
+            <div class="zoom-overlay" *ngIf="isZoomed" (click)="toggleZoom()">
+                
+                <div class="zoom-content" (click)="$event.stopPropagation()">
+                    
+                    <button class="close-zoom-btn" (click)="toggleZoom()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    
+                    <img [src]="ticketResult.image" alt="Ticket Ampliado">
+                </div>
             </div>
         </div>
       </div>

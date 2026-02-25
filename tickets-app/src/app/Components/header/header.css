@@ -10,22 +10,25 @@
 /* Contenedor Principal */
 .main-header {
   display: flex;
-  justify-content: space-between; /* Separa izquierda y derecha al máximo */
-  align-items: center;            /* Centra verticalmente */
-  padding: 0 2rem;                /* Espacio a los lados */
+  justify-content: space-between;
+  align-items: center; 
   height: 70px;
+  
+  /* Arriba: 0, Derecha: 2rem, Abajo: 0, Izquierda: 0.5rem */
+  padding: 0 2rem 0 0.5rem; 
   
   /* Fondo Degradado */
   background: linear-gradient(90deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   color: var(--text-color);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra elegante abajo */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 /* --- Sección Izquierda (Logo) --- */
 .left-section{
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
+    margin-right: auto;
 }
 
 .brand-name {
@@ -100,6 +103,6 @@
 }
 
 .logo-container {
-  width: 15%;
-  height: 15%;
+  width: 10%;
+  height: 10%;
 }
