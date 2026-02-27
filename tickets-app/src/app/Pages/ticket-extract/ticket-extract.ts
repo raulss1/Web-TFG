@@ -5,10 +5,11 @@ import { HttpService } from '../../Services/Http/http-service';
 import { Ticket } from '../../Models/interfaces';
 import { CommonModule } from '@angular/common';
 import * as XLSX from 'xlsx';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-ticket-extract',
-  imports: [HeaderComponent, MenuComponent, CommonModule],
+  imports: [HeaderComponent, MenuComponent, CommonModule, FormsModule],
   templateUrl: './ticket-extract.html',
   styleUrl: './ticket-extract.css',
 })
@@ -75,5 +76,21 @@ export class TicketExtractPage {
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Ticket');
 
     XLSX.writeFile(workbook, 'Resumen_Ticket.xlsx');
+  }
+
+  guardarCambios() {
+    if (!this.ticketResult) return;
+
+    const { image, uuid, ...datosLimpios } = this.ticketResult as any;
+
+    this.http.update_ticket_info(datosLimpios, this.ticketResult.uuid).subscribe({
+      next: (res: any) => {
+        alert("¡Ticket actualizado correctamente!");
+      },
+      error: (err: any) => {
+        console.error("Error al actualizar:", err);
+        alert("Hubo un error al guardar los cambios.");
+      }
+    });
   }
 }

@@ -150,6 +150,12 @@ export class HttpService {
     );
   }
 
+  update_ticket_info(ticket: Ticket, ticket_uuid: string): Observable<any>{
+    const api_url = `${this.api_provider}updateTicket/${ticket_uuid}`;
+
+    return this.http.patch(api_url, ticket, { withCredentials: true });
+  }
+
   // saber el valor actual del usuario sin suscribirse
   public get currentUserValue(): UserData | null {
     return this.currentUserSubject.value;

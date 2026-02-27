@@ -16,6 +16,7 @@
         <div class="results-header">
             <h3>Ticket Cargado</h3>
             <div class="buttons">
+                <button class="btn-third" (click)="guardarCambios()">Guardar Cambios</button>
                 <button class="btn-delete" (click)="deleteTicket()" title="Eliminar ticket">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="#FF3B30">
                         <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
@@ -35,41 +36,56 @@
             <div class="ticket-data">
                 <div class="data-row">
                     <label>Empresa:</label>
-                    <input type="text" [value]="ticketResult.company_name || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.company_name" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.company_name" 
+                           placeholder="No detectado"
+                           [class.missing-data]="!ticketResult.company_name">
                 </div>
                 <div class="data-row">
                     <label>Total:</label>
                     <div class="input-with-symbol">
-                        <input type="text" [value]="ticketResult.total || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.total" readonly class="highlight-input">
+                        <input type="text" 
+                               [(ngModel)]="ticketResult.total" 
+                               placeholder="0.00"
+                               [class.missing-data]="!ticketResult.total" 
+                               class="highlight-input">
                         <span>€</span>
                     </div>
                 </div>
                 <div class="data-row">
                     <label>Fecha:</label>
-                    <input type="text" [value]="ticketResult.date || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.date" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.date" 
+                           placeholder="YYYY-MM-DD"
+                           [class.missing-data]="!ticketResult.date">
                 </div>
                 <div class="data-row">
                     <label>CIF:</label>
-                    <input type="text" [value]="ticketResult.cif || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.cif" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.cif" 
+                           placeholder="No detectado"
+                           [class.missing-data]="!ticketResult.cif">
                 </div>
                 <div class="data-row">
                     <label>Nº Factura:</label>
-                    <input type="text" [value]="ticketResult.invoice_number || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.invoice_number" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.invoice_number" 
+                           placeholder="No detectado"
+                           [class.missing-data]="!ticketResult.invoice_number">
                 </div>
                 <div class="data-row">
                     <label>Impuesto:</label>
-                    <input type="text" [value]="ticketResult.igic || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.igic" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.igic" 
+                           placeholder="0.00"
+                           [class.missing-data]="!ticketResult.igic">
                 </div>
                  <div class="data-row">
                     <label>Base Imponible:</label>
-                    <input type="text" [value]="ticketResult.base_amount || 'No detectado'" 
-                           [class.missing-data]="!ticketResult.base_amount" readonly>
+                    <input type="text" 
+                           [(ngModel)]="ticketResult.base_amount" 
+                           placeholder="0.00"
+                           [class.missing-data]="!ticketResult.base_amount">
                 </div>
             </div>
 

@@ -7,10 +7,11 @@ import { HeaderComponent } from '../../Components/header/header';
 import { MenuComponent } from '../../Components/menu/menu';
 import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-ticket-num',
-  imports: [CommonModule, HeaderComponent, MenuComponent],
+  imports: [CommonModule, HeaderComponent, MenuComponent, FormsModule],
   templateUrl: './ticket-num.html',
   styleUrl: './ticket-num.css',
 })
@@ -85,5 +86,29 @@ export class TicketNumPage implements OnInit {
 
   toggleZoom() {
     this.isZoomed = !this.isZoomed;
+  }
+
+   guardarCambios() {
+    if (!this.ticketResult) return;
+
+    const { image, uuid, ...datosLimpios } = this.ticketResult as any;
+
+    this.http.update_ticket_info(datosLimpios, this.ticketResult.uuid).subscribe({
+      next: (res: any) => {
+        Swal.fire({
+          title: 'Guardando',
+          text: "Guardado con éxito",
+          icon: 'success',
+        })
+      },
+      error: (err: any) => {
+        console.error("Error al actualizar:", err);
+        Swal.fire({
+          title: 'Guardando',
+          text: "Guardado fallido",
+          icon: 'error',
+        })
+      }
+    });
   }
 }
