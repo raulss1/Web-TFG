@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class PerfilPage implements OnInit {
 
-  userData: UserData = { id: 0, first_name: '', last_name: '', email: '', username: '' } as any;
+  userData: UserData = { id: 0, first_name: '', last_name: '', email: '', username: '', } as any;
   isLoading: boolean = true;
 
   constructor(private http: HttpService, private cdr: ChangeDetectorRef){}
@@ -35,5 +35,31 @@ export class PerfilPage implements OnInit {
         this.isLoading = false;
       }
     })
+  }
+
+  onPhotoSelected(event: any) {
+    // 1. Extraemos el archivo real (no el texto del nombre)
+    const file: File = event.target.files[0];
+
+    if (file) {
+
+      const formData = new FormData();
+      formData.append('image', file);
+
+      this.http.update_profile_picture(formData).subscribe({
+        next: (res) => {
+          console.log("Imagen subida");
+
+          if (this.userData && this.userData.profile) {
+              this.userData.profile.image = res.nueva_url;
+          }
+
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          alert(err);
+        }
+      })
+    }
   }
 }

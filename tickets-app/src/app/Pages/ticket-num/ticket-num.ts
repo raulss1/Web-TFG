@@ -76,12 +76,26 @@ export class TicketNumPage implements OnInit {
         alert("No hay datos para exportar.");
         return;
       }
-  
+      
+      const ahora = new Date();
+
+      // 2. Extraemos cada pieza y le ponemos un '0' delante si hace falta
+      const dia = String(ahora.getDate()).padStart(2, '0');
+      const mes = String(ahora.getMonth() + 1).padStart(2, '0'); // ¡Ojo! Los meses en JS empiezan en 0
+      const anio = ahora.getFullYear();
+
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      // 3. Montamos el nombre final con guiones y barras bajas
+      const fechaFormateada = `${dia}-${mes}-${anio}_${horas}-${minutos}-${segundos}`;
+
       const worksheet = XLSX.utils.json_to_sheet([this.ticketResult]);
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, 'Ticket');
   
-      XLSX.writeFile(workbook, 'Resumen_Ticket.xlsx');
+      XLSX.writeFile(workbook, `Resumen_${fechaFormateada}.xlsx`);
   }
 
   toggleZoom() {

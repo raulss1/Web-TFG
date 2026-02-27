@@ -23,6 +23,8 @@ export class HeaderComponent {
         this.userName = '';
       }
     });
+
+    this.httpService.getUserInfo()
   }
 
   logoPicture = "assets/img/Icono.png"

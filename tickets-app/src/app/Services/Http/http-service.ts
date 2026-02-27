@@ -156,6 +156,12 @@ export class HttpService {
     return this.http.patch(api_url, ticket, { withCredentials: true });
   }
 
+  update_profile_picture(formData: FormData): Observable<any>{
+    const api_url = `${this.api_provider}profile/updateImage/`;
+
+    return this.http.patch(api_url, formData, { withCredentials: true })
+  }
+
   // saber el valor actual del usuario sin suscribirse
   public get currentUserValue(): UserData | null {
     return this.currentUserSubject.value;
