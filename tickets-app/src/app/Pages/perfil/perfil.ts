@@ -5,6 +5,8 @@ import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { UserData } from '../../Models/interfaces';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SocialAuthService } from '@abacritt/angularx-social-login';
 
 @Component({
   selector: 'app-perfil',
@@ -17,7 +19,7 @@ export class PerfilPage implements OnInit {
   userData: UserData = { id: 0, first_name: '', last_name: '', email: '', username: '', } as any;
   isLoading: boolean = true;
 
-  constructor(private http: HttpService, private cdr: ChangeDetectorRef){}
+  constructor(private http: HttpService, private cdr: ChangeDetectorRef, private route: Router, private authService: SocialAuthService){}
 
   ngOnInit() {
     this.getUserInfo();
@@ -61,5 +63,22 @@ export class PerfilPage implements OnInit {
         }
       })
     }
+  }
+
+  onLogout(){
+    this.http.logout().subscribe({
+      next: (res) => {
+        console.log("Cierre de sesión completado")
+        this.authService.signOut().catch(() => {
+          // Si no hay sesión de Google activa, fallará pero no importa
+        }).finally(() => {
+          this.route.navigate(['/login']);
+        });
+      },
+      error: (err) => {
+        alert("No se pudo cerrar sesión")
+        this.route.navigate(['/login'])
+      }
+    })
   }
 }

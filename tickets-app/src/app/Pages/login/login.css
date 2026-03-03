@@ -128,3 +128,9 @@ input:focus {
 .auth-footer a:hover {
   text-decoration: underline;
 }
+
+asl-google-signin-button {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0 10px 0;
+}

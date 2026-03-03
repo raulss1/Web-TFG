@@ -18,7 +18,7 @@ interface LoginResponse {
 })
 export class HttpService {
   
-  private api_provider = "http://127.0.0.1:8000/api/";
+  private api_provider = "http://localhost:8000/api/";
 
   // Inicializamos el estado leyendo del localStorage
   private currentUserSubject = new BehaviorSubject<UserData | null>(this.getUserFromStorage());
@@ -160,6 +160,24 @@ export class HttpService {
     const api_url = `${this.api_provider}profile/updateImage/`;
 
     return this.http.patch(api_url, formData, { withCredentials: true })
+  }
+
+  google_login(idToken: string): Observable<any>{
+    const api_url = `${this.api_provider}google/login`;
+
+    const body = {
+      access_token: idToken, 
+      id_token: idToken      
+    };
+
+    return this.http.post<any>(api_url, body, { withCredentials: true })
+      .pipe(
+        tap((response) => {
+          if (response && response.user) {
+            this.saveUserToStorage(response.user);
+          }
+        })
+      );
   }
 
   // saber el valor actual del usuario sin suscribirse

@@ -61,7 +61,10 @@
               "buildTarget": "tickets-app:build:production"
             },
             "development": {
-              "buildTarget": "tickets-app:build:development"
+              "buildTarget": "tickets-app:build:development",
+              "headers": {
+                "Cross-Origin-Opener-Policy": "same-origin-allow-popups"
+              }
             }
           },
           "defaultConfiguration": "development"
