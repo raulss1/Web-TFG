@@ -5,12 +5,13 @@ import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { UserData } from '../../Models/interfaces';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { SocialAuthService } from '@abacritt/angularx-social-login';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-perfil',
-  imports: [CommonModule, MenuComponent, HeaderComponent, FormsModule],
+  imports: [CommonModule, MenuComponent, HeaderComponent, FormsModule, RouterLink],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -63,6 +64,26 @@ export class PerfilPage implements OnInit {
         }
       })
     }
+  }
+
+  updateInfo(){
+    this.http.update_profile_info(this.userData.username, this.userData.first_name, this.userData.last_name).subscribe({
+      next: (res: any) => {
+        Swal.fire({
+        title: 'Guardando',
+        text: "Guardado con éxito",
+        icon: 'success',
+        })
+      },
+      error: (err: any) => {
+        console.error("Error al actualizar:", err);
+        Swal.fire({
+        title: 'Guardando',
+        text: "Guardado fallido",
+        icon: 'error',
+        })
+      }
+    })
   }
 
   onLogout(){

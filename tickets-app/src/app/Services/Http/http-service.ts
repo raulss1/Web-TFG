@@ -162,6 +162,18 @@ export class HttpService {
     return this.http.patch(api_url, formData, { withCredentials: true })
   }
 
+  update_profile_info(username: string, first_name: string, last_name: string): Observable<any> {
+    const api_url = `${this.api_provider}profile/updateInfo/`;
+
+    const body = {
+      'last_name': last_name,
+      'first_name': first_name,
+      'username': username,
+    }
+
+    return this.http.patch(api_url, body, { withCredentials: true })
+  }
+
   google_login(idToken: string): Observable<any>{
     const api_url = `${this.api_provider}google/login`;
 
