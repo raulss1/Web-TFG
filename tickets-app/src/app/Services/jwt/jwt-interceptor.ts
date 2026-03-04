@@ -18,7 +18,10 @@ export class JwtInterceptor implements HttpInterceptor {
 
     return next.handle(request).pipe(
       catchError((error) => {
-        if (error instanceof HttpErrorResponse && error.status === 401 && !request.url.includes('login')) {
+        // No intentamos refrescar si es login o si ya es la propia petición de refresco
+        const isAuthRequest = request.url.includes('login') || request.url.includes('token/refresh');
+
+        if (error instanceof HttpErrorResponse && error.status === 401 && !isAuthRequest) {
           return this.handle401Error(request, next);
         }
         return throwError(() => error);
@@ -41,8 +44,8 @@ export class JwtInterceptor implements HttpInterceptor {
         }),
         catchError((err) => {
           this.isRefreshing = false;
-          // Si el refresco también falla (pasaron las 12 horas), echamos al usuario
-          this.router.navigate(['/login']);
+          // Si el refresco también falla (pasaron las 12 horas), el Guard o el componente manejarán el error
+          // this.router.navigate(['/login']);
           return throwError(() => err);
         })
       );
