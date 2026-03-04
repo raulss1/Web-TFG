@@ -151,7 +151,7 @@ export class HttpService {
   }
 
   update_ticket_info(ticket: Ticket, ticket_uuid: string): Observable<any>{
-    const api_url = `${this.api_provider}updateTicket/${ticket_uuid}`;
+    const api_url = `${this.api_provider}updateTicket/${ticket_uuid}/`;
 
     return this.http.patch(api_url, ticket, { withCredentials: true });
   }
@@ -159,7 +159,7 @@ export class HttpService {
   update_profile_picture(formData: FormData): Observable<any>{
     const api_url = `${this.api_provider}profile/updateImage/`;
 
-    return this.http.patch(api_url, formData, { withCredentials: true })
+    return this.http.patch(api_url, formData, { withCredentials: true });
   }
 
   update_profile_info(username: string, first_name: string, last_name: string): Observable<any> {
@@ -169,13 +169,25 @@ export class HttpService {
       'last_name': last_name,
       'first_name': first_name,
       'username': username,
-    }
+    };
 
-    return this.http.patch(api_url, body, { withCredentials: true })
+    return this.http.patch(api_url, body, { withCredentials: true });
+  }
+
+  supervisor_request(): Observable<any>{
+    const api_url = `${this.api_provider}roleRequest/`;
+
+    return this.http.post(api_url, {}, { withCredentials: true });
+  }
+
+  get_supervisor_request(): Observable<any>{
+    const api_url = `${this.api_provider}getRoleRequests/`;
+
+    return this.http.get(api_url, { withCredentials: true });
   }
 
   google_login(idToken: string): Observable<any>{
-    const api_url = `${this.api_provider}google/login`;
+    const api_url = `${this.api_provider}google/login/`;
 
     const body = {
       access_token: idToken, 

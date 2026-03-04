@@ -1,0 +1,257 @@
+:host {
+  --bg-gradient-start: #4D0069;
+  --bg-gradient-end: #0E0019;
+  --text-color: #ffffff;
+  --brand-cyan: #00f2ff;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-hover-bg: rgba(255, 255, 255, 0.1);
+  --brand-green: #19ff34;
+}
+
+/* --- ESTRUCTURA PRINCIPAL (Consistente con Dashboard y History) --- */
+.content {
+  display: flex;
+  height: calc(100vh - 70px); /* Ajuste para el header */
+  overflow: hidden;
+}
+
+.principal {
+  flex: 1;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  padding: 40px;
+  overflow-y: auto;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra la tarjeta horizontalmente */
+}
+
+/* --- Contenedor Principal --- */
+.supervisor-container {
+  color: var(--text-color);
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- Cabecera de la página --- */
+.header {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  border-left: 4px solid var(--brand-cyan);
+  padding-left: 15px;
+}
+
+/* --- La tarjeta del formulario --- */
+.supervisor-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px); /* Efecto cristal */
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.icon-container {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(0, 242, 255, 0.1);
+  border: 1px solid var(--brand-cyan);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  color: var(--brand-cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.card-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Formulario y Controles --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+.form-control {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* Fondo oscuro para inputs */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  border-radius: 8px;
+  padding: 12px 14px 12px 40px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Para el select, cambiamos el color de las opciones */
+.form-control option {
+  background-color: var(--bg-gradient-end);
+  color: var(--text-color);
+}
+
+.form-control.textarea {
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-control:focus {
+  border-color: var(--brand-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 242, 255, 0.2);
+}
+
+/* --- Custom Checkbox --- */
+.checkbox-group {
+  margin-top: 15px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  min-width: 18px;
+  height: 18px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  margin-right: 12px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--brand-cyan);
+  border-color: var(--brand-cyan);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #000;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+/* --- Divisor --- */
+.divider {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 25px 0;
+}
+
+/* --- Botones --- */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+}
+
+.btn-submit {
+  background: var(--brand-cyan);
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-submit:hover {
+  background: #00d2dd;
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+  transform: translateY(-2px);
+}

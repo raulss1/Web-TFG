@@ -9,16 +9,22 @@ import { ConfirmarCorreoPage } from './Pages/confirmar-correo/confirmar-correo';
 import { DashboardPage } from './Pages/dashboard/dashboard';
 import { AuthGuard } from './Guards/AuthGuard.guard';
 import { Home } from './Pages/home/home';
+import { SupervisorPage } from './Pages/supervisor/supervisor';
+import { AdminSolicitudesPage } from './Pages/admin-solicitudes/admin-solicitudes';
+import { MisRespuestasPage } from './Pages/mis-respuestas/mis-respuestas';
 
 export const routes: Routes = [
     {path: 'login', component: LoginPage},
     {path: 'register', component: RegisterPage},
     {path: '', component: Home, canActivate: [AuthGuard], children: [
         {path: '', component: DashboardPage},
-        {path: 'UploadTicket', component: TicketExtractPage},
+        {path: 'uploadTicket', component: TicketExtractPage},
         {path: 'history', component: HistoryPage},
         {path: 'history/ticket/:id', component: TicketNumPage},
         {path: 'perfil', component: PerfilPage},
+        {path: 'supervisor', component: SupervisorPage},
+        {path: 'request', component: AdminSolicitudesPage},
+        {path: 'mis-respuestas', component: MisRespuestasPage},
     ]},
     {path: 'confirmar-correo/:key', component: ConfirmarCorreoPage}
 ];

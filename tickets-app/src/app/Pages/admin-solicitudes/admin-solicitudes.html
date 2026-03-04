@@ -1,0 +1,74 @@
+<app-header></app-header>
+
+<div class="content">
+  <app-menu></app-menu>
+
+  <div class="principal">
+    
+    <div class="admin-requests-container">
+      
+      <div class="header">
+        <h2 class="page-title">Gestión de Solicitudes</h2>
+        <p class="subtitle">Administra las peticiones de los usuarios para subir a rango de Supervisor.</p>
+      </div>
+
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Cargando solicitudes...</p>
+      </div>
+
+      <div class="empty-state" *ngIf="!isLoading && requests.length === 0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+        <p>¡Todo al día! No hay solicitudes de supervisor pendientes.</p>
+      </div>
+
+      <div class="requests-grid" *ngIf="!isLoading && requests.length > 0">
+        
+        <div class="request-card" *ngFor="let req of requests">
+            
+            <div class="user-info">
+                <div class="avatar-circle">
+                    {{ req.user.first_name.charAt(0) | uppercase }}{{ req.user.last_name.charAt(0) | uppercase }}
+                </div>
+                <div class="user-details">
+                    <h3>{{ req.user.first_name }} {{ req.user.last_name }}</h3>
+                    <span class="email">{{ req.user.email }}</span>
+                </div>
+            </div>
+
+            <div class="request-details">
+                <div class="detail-row">
+                    <span class="label">Departamento:</span>
+                    <span class="badge dept-badge">{{ req.departamento }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Fecha:</span>
+                    <span class="value">{{ req.fecha_creacion | date:'dd/MM/yyyy' }}</span>
+                </div>
+                
+                <div class="motivation-box">
+                    <span class="label">Motivación:</span>
+                    <p class="motivation-text">"{{ req.motivacion }}"</p>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="card-actions">
+                <button class="btn-reject" (click)="rechazarSolicitud(req.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    Rechazar
+                </button>
+                <button class="btn-approve" (click)="aprobarSolicitud(req.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Aprobar
+                </button>
+            </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

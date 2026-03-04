@@ -1,0 +1,48 @@
+<!--
+<app-header></app-header>
+
+<div class="content">
+  <app-menu></app-menu>
+
+  <div class="principal">
+    <div class="user-responses-container">
+      
+      <div class="header">
+        <h2 class="page-title">Buzón de Solicitudes</h2>
+        <p class="subtitle">Sigue el estado de tus peticiones para ser Supervisor.</p>
+      </div>
+
+      <div class="responses-grid">
+        
+        <div class="response-card" *ngFor="let resp of misRespuestas">
+          <div class="card-top">
+            <span class="date">{{ resp.fecha | date:'dd MMM, yyyy' }}</span>
+            
+            <span class="status-badge pending" *ngIf="resp.estado === 'pendiente'">En Revisión</span>
+            <span class="status-badge approved" *ngIf="resp.estado === 'aprobada'">¡Aprobada!</span>
+            <span class="status-badge rejected" *ngIf="resp.estado === 'rechazada'">Rechazada</span>
+          </div>
+
+          <div class="card-body">
+            <h4>Solicitud para el área de <span>{{ resp.departamento }}</span></h4>
+            
+            <div class="admin-reply" *ngIf="resp.estado === 'aprobada'">
+              <p>¡Felicidades! Un administrador ha aprobado tu solicitud. Ya tienes acceso a las herramientas de supervisor.</p>
+            </div>
+            
+            <div class="admin-reply error" *ngIf="resp.estado === 'rechazada'">
+              <p>Lo sentimos, tu solicitud no ha sido aprobada en este momento. {{ resp.mensaje_admin }}</p>
+            </div>
+
+            <div class="admin-reply waiting" *ngIf="resp.estado === 'pendiente'">
+              <p>Tu solicitud está en la cola. Un administrador la revisará pronto.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+-->

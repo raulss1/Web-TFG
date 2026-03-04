@@ -31,7 +31,7 @@
                 </button>
             </div>
             <h2 class="user-name">{{ userData.username || 'Usuario' }}</h2>
-            <span class="user-role">Cliente</span>
+            <span class="user-role">{{ userData.profile.role || 'Usuario' }}</span>
         </div>
 
         <div class="profile-form">

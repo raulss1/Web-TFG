@@ -17,6 +17,7 @@ export interface Ticket{
 export interface UserData{
     id: number,
     email: string,
+    is_superuser: string,
     username: string,
     first_name: string,
     last_name: string,

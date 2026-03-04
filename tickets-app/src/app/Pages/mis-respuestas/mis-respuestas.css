@@ -1,0 +1,94 @@
+.user-responses-container {
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  min-height: 100vh;
+  padding: 30px;
+  border-radius: 12px;
+  color: var(--text-color);
+}
+
+.responses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.response-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.date {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+/* Badges de Estado */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-badge.pending {
+  background: rgba(255, 170, 0, 0.2);
+  color: #ffaa00;
+  border: 1px solid #ffaa00;
+}
+
+.status-badge.approved {
+  background: rgba(25, 255, 52, 0.2);
+  color: var(--brand-green);
+  border: 1px solid var(--brand-green);
+}
+
+.status-badge.rejected {
+  background: rgba(255, 51, 102, 0.2);
+  color: #ff3366;
+  border: 1px solid #ff3366;
+}
+
+/* Cuerpo de la tarjeta */
+.card-body h4 {
+  margin: 0 0 15px 0;
+  font-weight: 500;
+}
+
+.card-body h4 span {
+  color: var(--brand-cyan);
+  text-transform: capitalize;
+}
+
+.admin-reply {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-reply.waiting {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-reply.approved {
+  background: rgba(25, 255, 52, 0.1);
+  border-left: 3px solid var(--brand-green);
+}
+
+.admin-reply.error {
+  background: rgba(255, 51, 102, 0.1);
+  border-left: 3px solid #ff3366;
+}
