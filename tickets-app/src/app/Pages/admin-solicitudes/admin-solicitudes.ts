@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core'; // Añadimos OnInit
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core'; // Añadimos OnInit
 import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +17,7 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
   isLoading: boolean = true; // Lo empezamos en true para que muestre el spinner de entrada
   requests: any[] = []; // Aquí guardaremos las solicitudes que vengan de Django
 
-  constructor(private http: HttpService){}
+  constructor(private http: HttpService, private cdr: ChangeDetectorRef){}
 
   // Esto se ejecuta automáticamente al cargar la página
   ngOnInit(): void {
@@ -32,6 +32,7 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
         console.log("Solicitudes recibidas desde Django:", res);
         this.requests = res; // Guardamos los datos en nuestro array
         this.isLoading = false; // Apagamos el spinner
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error("Error al obtener las solicitudes:", err);
@@ -43,11 +44,14 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
 
   // Función para aprobar (conectada al botón verde)
   aprobarSolicitud(id: number) {
-    if(confirm('¿Estás seguro de que deseas APROBAR esta solicitud y hacer a este usuario supervisor?')) {
-      // Aquí más adelante llamaremos a un método POST/PATCH de tu HttpService
-      console.log("Aprobando solicitud ID:", id);
+    if(confirm('¿Estás seguro de aprobar esta solicitud?')) {
+      // 1. Haces tu llamada HTTP para aprobarla en Django (this.httpService.aprobar_request(id).subscribe...)
       
-      // Truco visual (Actualización Optimista): Quitamos la tarjeta de la vista al instante
+      // 2. Una vez aprobada, le dices al servicio que recalcule el buzón
+      this.http.actualizarConteoBuzon(); 
+      
+      // (Magia: Al hacer esto, el Header cambiará el número rojo al instante frente a tus ojos)
+      
       this.requests = this.requests.filter(req => req.id !== id);
     }
   }
@@ -57,6 +61,7 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
     if(confirm('¿Deseas RECHAZAR esta solicitud?')) {
       // Aquí más adelante llamaremos a un método POST/PATCH de tu HttpService
       console.log("Rechazando solicitud ID:", id);
+      this.http.actualizarConteoBuzon(); 
       
       // Truco visual: Quitamos la tarjeta de la vista
       this.requests = this.requests.filter(req => req.id !== id);

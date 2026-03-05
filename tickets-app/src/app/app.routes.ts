@@ -9,7 +9,7 @@ import { ConfirmarCorreoPage } from './Pages/confirmar-correo/confirmar-correo';
 import { DashboardPage } from './Pages/dashboard/dashboard';
 import { AuthGuard } from './Guards/AuthGuard.guard';
 import { Home } from './Pages/home/home';
-import { SupervisorPage } from './Pages/supervisor/supervisor';
+import { SupervisorPage } from './Pages/supervisor-request/supervisor';
 import { AdminSolicitudesPage } from './Pages/admin-solicitudes/admin-solicitudes';
 import { MisRespuestasPage } from './Pages/mis-respuestas/mis-respuestas';
 

@@ -13,8 +13,8 @@ import { Router, RouterLink } from '@angular/router';
 export class HeaderComponent implements OnInit {
 
   userName: string = ''; 
-  // 1. Lo cambiamos a booleano y lo inicializamos por defecto en falso por seguridad
   isSuperUser: boolean = false; 
+  roleRequest: number = 0;
 
   logoPicture = "assets/img/Icono.png";
   profilePicture: string | null = null;
@@ -23,22 +23,25 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit() {
     this.httpService.currentUser$.subscribe(usuario => {
-      if (usuario) {
-        this.userName = usuario.username;
-      } else {
-        this.userName = '';
-      }
+      this.userName = usuario ? usuario.username : '';
     });
 
     this.httpService.getUserInfo().subscribe({
       next: (res) => {
         this.isSuperUser = String(res.is_superuser).toLowerCase() === 'true';
         
-        console.log("¿Soy superusuario?", this.isSuperUser);
-      },
-      error: (err) => {
-        console.error("Error obteniendo info del usuario", err);
+        // Si es superusuario, le decimos al servicio que traiga el número inicial
+        if (this.isSuperUser) {
+          this.httpService.actualizarConteoBuzon();
+        }
       }
+    });
+
+    // ¡LA MAGIA REACTIVA! 
+    // Nos suscribimos al canal de radio. Siempre que el servicio actualice el número, 
+    // esta variable cambiará automáticamente sin importar en qué vista estés.
+    this.httpService.notificacionesBuzon$.subscribe(conteo => {
+      this.roleRequest = conteo;
     });
   }
 

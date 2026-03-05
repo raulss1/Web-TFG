@@ -29,6 +29,7 @@ export class PerfilPage implements OnInit {
   getUserInfo(){
     this.http.getUserInfo().subscribe({
       next: (res) => {
+        console.log(res);
         this.userData = res;
         this.isLoading = false;
         this.cdr.detectChanges();

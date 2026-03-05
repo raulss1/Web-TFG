@@ -23,6 +23,8 @@ export class HttpService {
   // Inicializamos el estado leyendo del localStorage
   private currentUserSubject = new BehaviorSubject<UserData | null>(this.getUserFromStorage());
   public currentUser$ = this.currentUserSubject.asObservable();
+  private notificacionesBuzon = new BehaviorSubject<number>(0);
+  public notificacionesBuzon$ = this.notificacionesBuzon.asObservable();
   
   constructor(private http: HttpClient){}
 
@@ -184,6 +186,24 @@ export class HttpService {
     const api_url = `${this.api_provider}getRoleRequests/`;
 
     return this.http.get(api_url, { withCredentials: true });
+  }
+
+  count_supervisor_request(): Observable<any>{
+    const api_url = `${this.api_provider}countRoleRequests/`;
+
+    return this.http.get(api_url, { withCredentials: true });
+  }
+
+  actualizarConteoBuzon() {
+    this.count_supervisor_request().subscribe({
+      next: (res: any) => {
+        // Emitimos el nuevo número por el canal de radio
+        this.notificacionesBuzon.next(res.count); 
+      },
+      error: (err) => {
+        console.error("Error al actualizar conteo", err);
+      }
+    });
   }
 
   google_login(idToken: string): Observable<any>{

@@ -106,3 +106,42 @@
   width: 10%;
   height: 10%;
 }
+
+/* --- Modificación para el botón del correo --- */
+.mail-btn {
+  /* Necesario para que el badge se coloque respecto a los bordes de este botón */
+  position: relative; 
+}
+
+/* --- El Badge Rojo de Notificaciones --- */
+.notification-badge {
+  position: absolute;
+  top: -4px; /* Lo sube un poco para que sobresalga por arriba */
+  right: -6px; /* Lo empuja hacia la derecha */
+  
+  /* Estilo visual */
+  background-color: #ff3366; /* Rojo vivo estilo neón */
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  
+  /* Forma redondeada y tamaño */
+  min-width: 16px;
+  height: 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 4px; /* Un poco de padding horizontal por si el número es "99+" */
+  
+  /* Un pequeño borde oscuro para que destaque sobre el icono si se superponen */
+  border: 2px solid var(--bg-gradient-end, #0f0c29); /* Ajusta este color al fondo de tu header */
+  
+  /* Animación de entrada suave (opcional pero le da un toque premium) */
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
