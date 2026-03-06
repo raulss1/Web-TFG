@@ -1,0 +1,251 @@
+:host {
+  --bg-gradient-start: #4D0069;
+  --bg-gradient-end: #0E0019;
+  --text-color: #ffffff;
+  --brand-cyan: #00f2ff;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+.content {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  /* 1. MUDAMOS EL FONDO AQUÍ: Esta caja no hace scroll, así que el degradado será perfecto y fijo */
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+.principal {
+  flex: 1;
+  /* 2. QUITAMOS EL FONDO DE AQUÍ: Lo dejamos transparente (que es su valor por defecto) */
+  background: transparent; 
+  padding: 40px;
+  overflow-y: auto;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center; /* Centrado horizontal */
+  align-items: flex-start;
+}
+/* --- 2. El Contenedor Oscuro ("La Ventana") --- */
+.grupos-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.2); /* Este es el fondo oscuro de tu foto */
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  /* Crece para ocupar todo el alto de la pantalla disponible */
+  flex: 1; 
+  /* Todo lo que sobresalga de la caja, se oculta (para respetar los bordes redondeados) */
+  overflow: hidden; 
+}
+
+/* Evitamos que la cabecera se aplaste al hacer scroll */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex-shrink: 0; /* Asegura que la cabecera no encoja */
+}
+
+/* --- 3. ¡LA MAGIA DEL SCROLL INTERNO! --- */
+.grupos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  
+  /* Toma todo el espacio que sobra debajo de la cabecera */
+  flex: 1; 
+  /* Si hay muchas tarjetas, crea un scroll SOLO en esta zona */
+  overflow-y: auto; 
+  
+  /* Espaciado para que no se peguen a los bordes al hacer scroll */
+  padding-right: 15px; 
+  padding-bottom: 20px;
+}
+
+/* --- 4. Personalizar la barra de Scroll (Toque Premium) --- */
+.grupos-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.grupos-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05); /* Carril oscuro */
+  border-radius: 10px;
+}
+
+.grupos-grid::-webkit-scrollbar-thumb {
+  background: var(--brand-cyan); /* La barrita en color cyan */
+  border-radius: 10px;
+}
+
+.grupos-grid::-webkit-scrollbar-thumb:hover {
+  background: #00c2cc; /* Brilla al pasar el ratón */
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 15px;
+}
+
+/* --- Botones --- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--brand-cyan, #00f2ff);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #00c2cc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 255, 0.4);
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--brand-cyan, #00f2ff);
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 15px;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 242, 255, 0.1);
+}
+
+.grupo-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grupo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-icon {
+  background: rgba(0, 242, 255, 0.1);
+  color: var(--brand-cyan, #00f2ff);
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.card-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.members-count {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* --- Estado Vacío --- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.empty-icon {
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 22px;
+  margin: 0 0 10px 0;
+}
+
+.empty-state p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* --- Títulos Separadores --- */
+.section-divider {
+  font-size: 1.3rem;
+  color: var(--brand-cyan, #00f2ff);
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Área para que el scroll cubra ambas secciones juntas */
+.grupos-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 15px;
+  padding-bottom: 20px;
+}
+
+.grupos-scroll-area::-webkit-scrollbar { width: 8px; }
+.grupos-scroll-area::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+.grupos-scroll-area::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
+
+/* Diferenciadores visuales para las tarjetas (Opcional) */
+.admin-icon {
+  background: rgba(0, 242, 255, 0.1);
+  color: var(--brand-cyan, #00f2ff);
+}
+
+.member-icon {
+  background: rgba(25, 255, 52, 0.1); /* Verde para miembros */
+  color: var(--brand-green, #19ff34);
+}
+
+.member-card .btn-secondary {
+  color: var(--brand-green, #19ff34);
+  border-color: rgba(25, 255, 52, 0.3);
+}
+
+.member-card .btn-secondary:hover {
+  background: rgba(25, 255, 52, 0.1);
+}

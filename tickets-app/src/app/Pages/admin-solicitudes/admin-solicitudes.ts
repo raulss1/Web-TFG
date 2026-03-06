@@ -45,7 +45,14 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
   // Función para aprobar (conectada al botón verde)
   aprobarSolicitud(id: number) {
     if(confirm('¿Estás seguro de aprobar esta solicitud?')) {
-      // 1. Haces tu llamada HTTP para aprobarla en Django (this.httpService.aprobar_request(id).subscribe...)
+      this.http.accept_request(id).subscribe({
+        next: (res) =>{
+          console.log("aceptada")
+        },
+        error: (err) => {
+          console.log("ha habido un error")
+        }
+      })
       
       // 2. Una vez aprobada, le dices al servicio que recalcule el buzón
       this.http.actualizarConteoBuzon(); 
@@ -59,8 +66,14 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
   // Función para rechazar (conectada al botón rojo)
   rechazarSolicitud(id: number) {
     if(confirm('¿Deseas RECHAZAR esta solicitud?')) {
-      // Aquí más adelante llamaremos a un método POST/PATCH de tu HttpService
-      console.log("Rechazando solicitud ID:", id);
+      this.http.reject_request(id).subscribe({
+        next: (res) =>{
+          console.log("rechazada")
+        },
+        error: (err) => {
+          console.log("ha habido un error")
+        }
+      })
       this.http.actualizarConteoBuzon(); 
       
       // Truco visual: Quitamos la tarjeta de la vista

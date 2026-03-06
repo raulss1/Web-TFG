@@ -1,94 +1,278 @@
+:host {
+  --bg-gradient-start: #4D0069;
+  --bg-gradient-end: #0E0019;
+  --text-color: #ffffff;
+  --brand-cyan: #00f2ff;
+  --brand-green: #19ff34;
+  --brand-red: #ff3366;
+  --brand-yellow: #ffaa00;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-hover-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Contenedor Principal de la Vista --- */
 .user-responses-container {
   background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-color);
   min-height: 100vh;
   padding: 30px;
   border-radius: 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Cabecera --- */
+.header {
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 15px;
+}
+
+/* --- Layout Principal --- */
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
   color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.responses-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 20px;
+.content {
+  display: flex;
+  height: calc(100vh - 70px); /* Restamos la altura del header */
+  overflow: hidden; /* Evita scrolls dobles */
 }
 
-.response-card {
+.principal {
+  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  padding: 40px;
+  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column; /* <--- Esto hace que se apilen hacia abajo */
+  align-items: center;    /* Centra las tarjetas horizontalmente */
+  gap: 40px;
+}
+
+.content-wrapper {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* --- Cabecera --- */
+.page-header {
+  margin-bottom: 40px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 15px;
+}
+
+/* --- Estado Vacío --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
   background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
-  padding: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+  margin-bottom: 15px;
+  filter: grayscale(100%);
+}
+
+/* --- Contenedor de Tarjetas --- */
+.respuestas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px; /* Para que no se estiren demasiado en pantallas gigantes */
+}
+
+/* --- Tarjeta de Solicitud --- */
+.request-card {
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   backdrop-filter: blur(10px);
 }
 
-.card-top {
+.request-card:hover {
+  transform: translateY(-3px);
+  background: var(--card-hover-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Barra lateral de color según estado */
+.card-status-bar {
+  width: 6px;
+  flex-shrink: 0;
+}
+
+.request-card.pending .card-status-bar { background-color: var(--brand-yellow); }
+.request-card.accepted .card-status-bar { background-color: var(--brand-green); }
+.request-card.rejected .card-status-bar { background-color: var(--brand-red); }
+
+/* Contenido de la tarjeta */
+.card-content {
+  padding: 20px 25px;
+  flex: 1;
+}
+
+.request-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 15px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
-.date {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 13px;
+.request-info h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-/* Badges de Estado */
-.status-badge {
-  padding: 4px 12px;
+/* --- Etiquetas (Badges) --- */
+.status-label {
+  padding: 6px 14px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.status-badge.pending {
-  background: rgba(255, 170, 0, 0.2);
-  color: #ffaa00;
-  border: 1px solid #ffaa00;
+.status-label.pending {
+  background: rgba(255, 170, 0, 0.15);
+  color: var(--brand-yellow);
+  border: 1px solid rgba(255, 170, 0, 0.3);
 }
 
-.status-badge.approved {
-  background: rgba(25, 255, 52, 0.2);
+.status-label.accepted {
+  background: rgba(25, 255, 52, 0.15);
   color: var(--brand-green);
-  border: 1px solid var(--brand-green);
+  border: 1px solid rgba(25, 255, 52, 0.3);
 }
 
-.status-badge.rejected {
-  background: rgba(255, 51, 102, 0.2);
-  color: #ff3366;
-  border: 1px solid #ff3366;
+.status-label.rejected {
+  background: rgba(255, 51, 102, 0.15);
+  color: var(--brand-red);
+  border: 1px solid rgba(255, 51, 102, 0.3);
 }
 
-/* Cuerpo de la tarjeta */
-.card-body h4 {
-  margin: 0 0 15px 0;
-  font-weight: 500;
-}
-
-.card-body h4 span {
-  color: var(--brand-cyan);
-  text-transform: capitalize;
-}
-
-.admin-reply {
-  padding: 12px;
-  border-radius: 8px;
+/* --- Detalles y Feedback --- */
+.request-details p {
+  margin: 0 0 10px 0;
   font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.request-details strong {
+  color: var(--brand-cyan);
+}
+
+.admin-feedback {
+  margin-top: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.request-card.accepted .admin-feedback { border-left-color: var(--brand-green); }
+.request-card.rejected .admin-feedback { border-left-color: var(--brand-red); }
+
+.feedback-label {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  text-transform: uppercase;
+  margin-bottom: 5px !important;
+}
+
+.feedback-text {
+  font-style: italic;
+  margin: 0 !important;
   line-height: 1.5;
 }
 
-.admin-reply.waiting {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.7);
+/* Título para separar secciones */
+.section-divider {
+  font-size: 1.2rem;
+  color: var(--brand-cyan, #00f2ff);
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 5px;
+  font-weight: 400;
 }
 
-.admin-reply.approved {
-  background: rgba(25, 255, 52, 0.1);
-  border-left: 3px solid var(--brand-green);
+/* Contenedor de los botones en la tarjeta */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
 }
 
-.admin-reply.error {
-  background: rgba(255, 51, 102, 0.1);
-  border-left: 3px solid #ff3366;
+/* Botones */
+.btn-accept, .btn-reject {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.btn-accept {
+  background-color: var(--brand-cyan, #00f2ff);
+  color: #000;
+  border: none;
+}
+
+.btn-accept:hover {
+  background-color: #00c2cc;
+  transform: translateY(-2px);
+}
+
+.btn-reject {
+  background-color: transparent;
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+}
+
+.btn-reject:hover {
+  background-color: rgba(255, 77, 77, 0.1);
 }

@@ -12,6 +12,8 @@ import { Home } from './Pages/home/home';
 import { SupervisorPage } from './Pages/supervisor-request/supervisor';
 import { AdminSolicitudesPage } from './Pages/admin-solicitudes/admin-solicitudes';
 import { MisRespuestasPage } from './Pages/mis-respuestas/mis-respuestas';
+import { GroupsPage } from './Pages/groups/groups';
+import { GroupDetailsPage } from './Pages/group-details/group-details';
 
 export const routes: Routes = [
     {path: 'login', component: LoginPage},
@@ -25,6 +27,8 @@ export const routes: Routes = [
         {path: 'supervisor', component: SupervisorPage},
         {path: 'request', component: AdminSolicitudesPage},
         {path: 'mis-respuestas', component: MisRespuestasPage},
+        {path: 'groups', component: GroupsPage},
+        {path: 'groups/:group_uuid', component: GroupDetailsPage},
     ]},
     {path: 'confirmar-correo/:key', component: ConfirmarCorreoPage}
 ];

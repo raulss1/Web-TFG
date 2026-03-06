@@ -1,0 +1,68 @@
+<app-header></app-header>
+
+<div class="content">
+  <app-menu></app-menu>
+
+  <div class="principal">
+    <div class="grupos-container">
+      
+      <div class="page-header">
+        <div class="titles">
+          <h2 class="page-title">Gestión de Grupos</h2>
+          <p class="subtitle">Administra tus equipos o revisa los gastos de los grupos a los que perteneces.</p>
+        </div>
+        <button class="btn-primary" *ngIf="user?.profile?.role === 'supervisor'" (click)="crearNuevoGrupo()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Crear Grupo
+        </button>
+      </div>
+
+      <div class="loading-state" *ngIf="isLoading">Cargando grupos...</div>
+
+      <div class="grupos-scroll-area" *ngIf="!isLoading">
+        
+        <div class="empty-state" *ngIf="gruposSupervisados.length === 0 && gruposUnidos.length === 0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <h3>No perteneces a ningún grupo</h3>
+          <p>Crea tu primer grupo como supervisor o espera a ser invitado a uno.</p>
+        </div>
+
+        <ng-container *ngIf="gruposSupervisados.length > 0">
+          <h3 class="section-divider">Grupos que Administro</h3>
+          
+          <div class="grupos-grid">
+            <div class="grupo-card" *ngFor="let grupo of gruposSupervisados">
+              <div class="card-icon admin-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div class="card-info">
+                <h3>{{ grupo.name }}</h3>
+                <p class="members-count">Rol: Supervisor</p>
+              </div>
+              <button class="btn-secondary" [routerLink]="['/groups', grupo.uuid]">Gestionar Equipo</button>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="gruposUnidos.length > 0">
+          <h3 class="section-divider" style="margin-top: 40px;">Grupos a los que Perteneczo</h3>
+          
+          <div class="grupos-grid">
+            <div class="grupo-card member-card" *ngFor="let grupo of gruposUnidos">
+              <div class="card-icon member-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              </div>
+              <div class="card-info">
+                <h3>{{ grupo.name }}</h3>
+                <p class="members-count">Rol: Miembro</p>
+              </div>
+              <button class="btn-secondary" [routerLink]="['/groups', grupo.uuid]">Ver Detalles</button>
+            </div>
+          </div>
+        </ng-container>
+
+      </div>
+
+    </div>
+  </div>
+</div>

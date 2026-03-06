@@ -1,48 +1,77 @@
-<!--
 <app-header></app-header>
 
 <div class="content">
   <app-menu></app-menu>
 
   <div class="principal">
+    
     <div class="user-responses-container">
       
       <div class="header">
-        <h2 class="page-title">Buzón de Solicitudes</h2>
-        <p class="subtitle">Sigue el estado de tus peticiones para ser Supervisor.</p>
+        <h2 class="page-title">Mis Notificaciones</h2>
+        <p class="subtitle">Aquí puedes ver el estado de tus peticiones y las propuestas para unirte a grupos.</p>
       </div>
 
-      <div class="responses-grid">
-        
-        <div class="response-card" *ngFor="let resp of misRespuestas">
-          <div class="card-top">
-            <span class="date">{{ resp.fecha | date:'dd MMM, yyyy' }}</span>
-            
-            <span class="status-badge pending" *ngIf="resp.estado === 'pendiente'">En Revisión</span>
-            <span class="status-badge approved" *ngIf="resp.estado === 'aprobada'">¡Aprobada!</span>
-            <span class="status-badge rejected" *ngIf="resp.estado === 'rechazada'">Rechazada</span>
+      <div class="respuestas-container">
+          
+          <div *ngIf="respuestas.length === 0 && invitaciones.length === 0" class="empty-state">
+              <p>No tienes notificaciones ni invitaciones pendientes.</p>
           </div>
 
-          <div class="card-body">
-            <h4>Solicitud para el área de <span>{{ resp.departamento }}</span></h4>
-            
-            <div class="admin-reply" *ngIf="resp.estado === 'aprobada'">
-              <p>¡Felicidades! Un administrador ha aprobado tu solicitud. Ya tienes acceso a las herramientas de supervisor.</p>
-            </div>
-            
-            <div class="admin-reply error" *ngIf="resp.estado === 'rechazada'">
-              <p>Lo sentimos, tu solicitud no ha sido aprobada en este momento. {{ resp.mensaje_admin }}</p>
-            </div>
+          <ng-container *ngIf="invitaciones.length > 0">
+            <h3 class="section-divider">Invitaciones a Grupos</h3>
 
-            <div class="admin-reply waiting" *ngIf="resp.estado === 'pendiente'">
-              <p>Tu solicitud está en la cola. Un administrador la revisará pronto.</p>
+            <div class="request-card" *ngFor="let inv of invitaciones" [ngClass]="inv.status">
+                <div class="card-status-bar"></div>
+                
+                <div class="card-content">
+                    <div class="request-info">
+                        <h3>Invitación a: {{ inv.group_name }}</h3>
+                        <span class="status-label" [ngClass]="inv.status">
+                            {{ inv.status === 'PENDING' ? 'Pendiente' : (inv.status === 'APPROVED' ? 'Aceptada' : 'Rechazada') }}
+                        </span>
+                    </div>
+                    
+                    <div class="request-details">
+                        <p class="feedback-text">
+                          <strong>{{ inv.supervisor_first_name }} {{ inv.supervisor_last_name }}</strong> 
+                          (@{{ inv.supervisor_username }}) te ha invitado a unirte a su equipo.
+                        </p>
+                        
+                        <div class="action-buttons" *ngIf="inv.status === 'PENDING'">
+                          <button class="btn-accept" (click)="aceptarInvitacion(inv.id)">Aceptar</button>
+                          <button class="btn-reject" (click)="rechazarInvitacion(inv.id)">Rechazar</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
+          </ng-container>
+
+          <ng-container *ngIf="respuestas.length > 0">
+            <h3 class="section-divider" style="margin-top: 30px;">Solicitudes de Rol</h3>
+
+            <div class="request-card" *ngFor="let req of respuestas" [ngClass]="req.status">
+                <div class="card-status-bar"></div>
+                
+                <div class="card-content">
+                    <div class="request-info">
+                        <h3>Solicitud de Supervisor</h3>
+                        <span class="status-label" [ngClass]="req.status">
+                            {{ req.status === 'PENDING' ? 'Pendiente' : (req.status === 'APPROVED' ? 'Aceptada' : 'Rechazada') }}
+                        </span>
+                    </div>
+                    
+                    <div class="request-details">
+                        <div class="admin-feedback" *ngIf="req.status !== 'PENDING'">
+                            <p class="feedback-label">Respuesta del Administrador:</p>
+                            <p class="feedback-text">{{ req.admin_note || 'Sin comentarios adicionales.' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </ng-container>
 
       </div>
-
     </div>
   </div>
 </div>
--->

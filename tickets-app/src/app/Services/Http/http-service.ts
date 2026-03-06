@@ -23,8 +23,12 @@ export class HttpService {
   // Inicializamos el estado leyendo del localStorage
   private currentUserSubject = new BehaviorSubject<UserData | null>(this.getUserFromStorage());
   public currentUser$ = this.currentUserSubject.asObservable();
+  
   private notificacionesBuzon = new BehaviorSubject<number>(0);
   public notificacionesBuzon$ = this.notificacionesBuzon.asObservable();
+
+  private respuestasUsuario = new BehaviorSubject<any[]>([]);
+  public respuestasUsuario$ = this.respuestasUsuario.asObservable();
   
   constructor(private http: HttpClient){}
 
@@ -161,7 +165,18 @@ export class HttpService {
   update_profile_picture(formData: FormData): Observable<any>{
     const api_url = `${this.api_provider}profile/updateImage/`;
 
-    return this.http.patch(api_url, formData, { withCredentials: true });
+    return this.http.patch(api_url, formData, { withCredentials: true }).pipe(
+      tap((res: any) => {
+        const current = this.currentUserSubject.value;
+        if (current && res.nueva_url) {
+          const updated = { 
+            ...current, 
+            profile: { ...current.profile, image: res.nueva_url } 
+          };
+          this.saveUserToStorage(updated);
+        }
+      })
+    );
   }
 
   update_profile_info(username: string, first_name: string, last_name: string): Observable<any> {
@@ -173,7 +188,15 @@ export class HttpService {
       'username': username,
     };
 
-    return this.http.patch(api_url, body, { withCredentials: true });
+    return this.http.patch(api_url, body, { withCredentials: true }).pipe(
+      tap(() => {
+        const current = this.currentUserSubject.value;
+        if (current) {
+          const updated = { ...current, username, first_name, last_name };
+          this.saveUserToStorage(updated);
+        }
+      })
+    );
   }
 
   supervisor_request(): Observable<any>{
@@ -204,6 +227,108 @@ export class HttpService {
         console.error("Error al actualizar conteo", err);
       }
     });
+  }
+
+  getMyRoleRequests(): Observable<any[]>{
+    const api_url = `${this.api_provider}getMyRoleRequests/`;
+    return this.http.get<any[]>(api_url, { withCredentials: true });
+  }
+
+  accept_request(id: number): Observable<any> {
+    const api_url = `${this.api_provider}acceptRoleRequest/`;
+
+    const body = { id: id };
+    return this.http.patch(api_url, body, { withCredentials:true });
+  }
+
+  reject_request(id: number): Observable<any> {
+    const api_url = `${this.api_provider}rejectRoleRequest/`;
+
+    const body = { id: id };
+    return this.http.patch(api_url, body, { withCredentials:true });
+  }
+
+  actualizarRespuestasUsuario() {
+    this.getMyRoleRequests().subscribe({
+      next: (res: any[]) => {
+        // Emitimos la lista completa
+        this.respuestasUsuario.next(res);
+      },
+      error: (err) => {
+        console.error("Error al obtener mis peticiones", err);
+      }
+    });
+  }
+
+  create_group(name: string): Observable<any>{
+    const api_url = `${this.api_provider}createGroup/`;
+
+    const body = {
+      'name': name,
+    };
+
+    return this.http.post(api_url, body, { withCredentials:true });
+  }
+
+  invite_member(group_uuid: string, email:string): Observable<any>{
+    const api_url = `${this.api_provider}inviteMember/`;
+
+    const body = {
+      'group_uuid': group_uuid,
+      'email': email,
+    };
+
+    return this.http.post(api_url, body, { withCredentials:true });
+  }
+
+  get_supervisor_dashboard(): Observable<any>{
+    const api_url = `${this.api_provider}getSupervisorDashboard/`;
+
+    return this.http.get(api_url, { withCredentials:true });
+  }
+
+  get_group_details(group_uuid: string): Observable<any>{
+    const api_url = `${this.api_provider}getGroupDetails/${group_uuid}/`;
+
+    return this.http.get(api_url, { withCredentials:true });
+  }
+
+  accept_group_invitation(id:number): Observable<any>{
+    const api_url = `${this.api_provider}accepGroupInvitation/`;
+
+    const body = {
+      'id': id
+    }
+
+    return this.http.patch(api_url, body, { withCredentials:true });
+  }
+
+  reject_group_invitation(id:number): Observable<any>{
+    const api_url = `${this.api_provider}rejectGroupInvitation/`;
+
+    const body = {
+      'id': id
+    }
+
+    return this.http.patch(api_url, body, { withCredentials:true });
+  }
+
+  count_group_invitation(): Observable<any>{
+    const api_url = `${this.api_provider}countInvitations/`;
+
+    return this.http.get(api_url, { withCredentials:true });
+  }
+
+  get_user_invitations(): Observable<any>{
+    const api_url = `${this.api_provider}getUserInvitation/`;
+
+    return this.http.get(api_url, { withCredentials:true });
+  }
+
+  get_user_groups(): Observable<any>{ //Devuelve todos los grupos, tanto los que supervisa como los que está unido
+    const api_url = `${this.api_provider}getUserGroups/`;
+
+    return this.http.get(api_url, { withCredentials:true });
   }
 
   google_login(idToken: string): Observable<any>{

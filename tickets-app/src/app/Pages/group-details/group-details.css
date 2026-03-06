@@ -1,0 +1,171 @@
+:host {
+  --bg-gradient-start: #4D0069;
+  --bg-gradient-end: #0E0019;
+  --text-color: #ffffff;
+  --brand-cyan: #00f2ff;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+.content {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+.principal {
+  flex: 1;
+  background: transparent;
+  padding: 30px;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color);
+}
+
+.detalles-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; 
+  overflow: hidden; 
+}
+
+/* --- Cabecera --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 15px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--brand-cyan);
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 16px;
+}
+
+.highlight {
+  color: var(--brand-cyan);
+  font-weight: 600;
+}
+
+/* --- Botón --- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--brand-cyan);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #00c2cc;
+  transform: translateY(-2px);
+}
+
+/* --- Grid de Miembros --- */
+.section-title h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.miembros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 15px;
+  padding-bottom: 20px;
+}
+
+/* Scrollbar personalizada */
+.miembros-grid::-webkit-scrollbar { width: 8px; }
+.miembros-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+.miembros-grid::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
+
+.miembro-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: transform 0.2s;
+}
+
+.miembro-card:hover {
+  transform: translateX(5px);
+  border-color: rgba(0, 242, 255, 0.3);
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 242, 255, 0.15);
+  color: var(--brand-cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.miembro-info h4 {
+  margin: 0 0 3px 0;
+  font-size: 16px;
+}
+
+.miembro-info p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
