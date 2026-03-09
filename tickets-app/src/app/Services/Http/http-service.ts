@@ -146,6 +146,34 @@ export class HttpService {
     return this.http.post<Ticket[]>(api_url, body, { withCredentials: true });
   }
 
+  get_group_expenses(group_uuid: string): Observable<any> {
+    const api_url = `${this.api_provider}getExpensesPerEmployee/${group_uuid}/`;
+
+    return this.http.get(api_url, { withCredentials: true });
+  }
+
+  get_employee_expenses_per_month(user_id: string, year: number): Observable<any>{
+    const api_url = `${this.api_provider}getExpensesEmployeePerMonth/`
+
+    const body = {
+      'user_id': user_id,
+      'year': year
+    }
+
+    return this.http.post(api_url, body, { withCredentials:true })
+  }
+
+  get_employee_expenses_per_company(user_id: string, year: number): Observable<any>{
+    const api_url = `${this.api_provider}getExpensesEmployeePerCompany/`
+
+    const body = {
+      'user_id': user_id,
+      'year': year
+    }
+
+    return this.http.post(api_url, body, { withCredentials:true })
+  }
+
   verify_session(): Observable<boolean> {
     // dj-rest-auth usa este endpoint por defecto para devolver los datos del usuario logueado
     const api_url = `${this.api_provider}authentication/user/`; 

@@ -1,0 +1,70 @@
+<app-header></app-header>
+
+<div class="content">
+  <app-menu></app-menu>
+
+  <div class="principal">
+    
+    <div class="profile-header-wrapper">
+      <div class="profile-header">
+        <a [routerLink]="['/groups']" class="back-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Volver a Grupos
+        </a>
+        <div class="employee-info">
+          <h1 class="page-title">Análisis de Empleado</h1>
+          <p class="subtitle">Viendo los gastos detallados del usuario ID: <span class="highlight">{{ user_id }}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-container">
+      <div class="chart-wrapper">
+        <div class="chart-header">
+          <h2>Resumen de Gastos Mensuales</h2>
+          <div class="year-selector">
+            <select [(ngModel)]="selectedYearBartChart" (change)="get_expenses_per_month()">
+              <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas baseChart
+              [datasets]="barChartData"
+              [labels]="barChartLabels"
+              [options]="barChartOptions"
+              [legend]="barChartLegend"
+              [type]="barChartType" 
+              (chartHover)="chartHovered($event)"
+              (chartClick)="chartClicked($event)">
+          </canvas>
+        </div>
+      </div>
+
+      <div class="chart-wrapper" style="margin-top: 30px;">
+          <div class="chart-header">
+              <h2>Gastos por Compañía</h2>
+              <div class="year-selector">
+                  <select [(ngModel)]="selectedYearRadarChart" (change)="get_expenses_per_company()">
+                      <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
+                  </select>
+              </div>
+          </div>
+    
+          <div class="chart-container">
+              <canvas baseChart
+                  [datasets]="radarChartData"
+                  [labels]="radarChartLabels"
+                  [options]="companyBarChartOptions" 
+                  [legend]="barChartLegend"
+                  [type]="radarChartType" 
+                  (chartHover)="chartHovered($event)"
+                  (chartClick)="chartClicked($event)">
+              </canvas>
+          </div>
+      </div>
+    </div>
+
+  </div>
+</div>

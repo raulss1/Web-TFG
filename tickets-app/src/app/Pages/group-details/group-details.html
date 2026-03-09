@@ -35,7 +35,7 @@
         </div>
 
         <div class="miembros-grid" *ngIf="grupo.members.length > 0">
-          <div class="miembro-card" *ngFor="let miembro of grupo.members">
+          <div class="miembro-card" *ngFor="let miembro of grupo.members" (click)="mostrarEmpleado(miembro.id)">
             <div class="avatar">
               {{ miembro.first_name ? miembro.first_name.charAt(0).toUpperCase() : miembro.username.charAt(0).toUpperCase() }}
             </div>
@@ -44,6 +44,27 @@
               <p>@{{ miembro.username }}</p>
             </div>
           </div>
+        </div>
+
+        <div class="analytics-card" *ngIf="grupo && user && grupo.supervisor === user.username">
+  
+          <div class="card-header">
+            <h3>Análisis de Gastos del Equipo</h3>
+            <p class="subtitle-sm">Comparativa del gasto total por empleado</p>
+          </div>
+          
+          <div class="chart-container" style="position: relative; height: 350px; width: 100%;">
+            <canvas baseChart
+              [data]="{ labels: employeesBarChartLabels, datasets: employeesBarChartData }"
+              [options]="employeesBarChartOptions"
+              [type]="employeesBarChartType">
+            </canvas>
+          </div>
+
+        </div>
+
+        <div class="member-notice" *ngIf="grupo && user && grupo.supervisor !== user.username">
+          <p>Solo el supervisor ({{ grupo.supervisor }}) tiene acceso a las estadísticas financieras del equipo.</p>
         </div>
 
       </ng-container>

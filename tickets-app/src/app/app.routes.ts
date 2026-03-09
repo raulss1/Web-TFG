@@ -14,6 +14,7 @@ import { AdminSolicitudesPage } from './Pages/admin-solicitudes/admin-solicitude
 import { MisRespuestasPage } from './Pages/mis-respuestas/mis-respuestas';
 import { GroupsPage } from './Pages/groups/groups';
 import { GroupDetailsPage } from './Pages/group-details/group-details';
+import { DashboardGroupMemberPage } from './Pages/dashboard-group-member/dashboard-group-member';
 
 export const routes: Routes = [
     {path: 'login', component: LoginPage},
@@ -29,6 +30,7 @@ export const routes: Routes = [
         {path: 'mis-respuestas', component: MisRespuestasPage},
         {path: 'groups', component: GroupsPage},
         {path: 'groups/:group_uuid', component: GroupDetailsPage},
+        { path: 'empleado/:user_id', component: DashboardGroupMemberPage },
     ]},
     {path: 'confirmar-correo/:key', component: ConfirmarCorreoPage}
 ];

@@ -17,11 +17,19 @@
   flex: 1;
   background: transparent;
   padding: 30px;
-  overflow: hidden; 
-  display: flex;
-  flex-direction: column;
+  overflow-y: auto; 
+  overflow-x: hidden;
   color: var(--text-color);
+  
+  display: block; 
+  
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-cyan) transparent;
 }
+/* Estilos de la barra de scroll para navegadores webkit (Chrome/Edge/Safari) */
+.principal::-webkit-scrollbar { width: 8px; }
+.principal::-webkit-scrollbar-track { background: transparent; }
+.principal::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
 
 .detalles-container {
   width: 100%;
@@ -30,10 +38,14 @@
   background: rgba(0, 0, 0, 0.2);
   border-radius: 16px;
   padding: 30px;
-  display: flex;
-  flex-direction: column;
-  flex: 1; 
-  overflow: hidden; 
+  
+  /* CAMBIO 2: Limpieza total de flex y heights */
+  display: block; /* En lugar de flex */
+  
+  /* Aseguramos que haya un espacio al final por dentro del div negro */
+  padding-bottom: 60px; 
+  
+  /* Eliminamos height, min-height y flex: 1. No los necesitamos con display: block */
 }
 
 /* --- Cabecera --- */
@@ -110,16 +122,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
-  flex: 1;
-  overflow-y: auto;
-  padding-right: 15px;
-  padding-bottom: 20px;
+  /* CAMBIO: Quitamos el scroll interno para que crezca de forma natural */
+  margin-bottom: 40px; 
 }
-
-/* Scrollbar personalizada */
-.miembros-grid::-webkit-scrollbar { width: 8px; }
-.miembros-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
-.miembros-grid::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
 
 .miembro-card {
   background: var(--card-bg);
@@ -130,6 +135,9 @@
   align-items: center;
   gap: 15px;
   transition: transform 0.2s;
+  /* CAMBIO: Protegemos la tarjeta para que no se aplaste */
+  min-height: 80px; 
+  flex-shrink: 0; 
 }
 
 .miembro-card:hover {
@@ -168,4 +176,43 @@
   background: rgba(255, 255, 255, 0.02);
   border-radius: 10px;
   border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================================= */
+/* --- ESTILOS NUEVOS PARA LA TARJETA DEL GRÁFICO (CHART)--- */
+/* ========================================================= */
+
+.analytics-card {
+  margin-top: 20px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0; /* Evita que la tarjeta se aplaste */
+}
+
+.card-header {
+  margin-bottom: 30px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.subtitle-sm {
+  margin: 5px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.chart-container {
+  min-height: 350px; /* Asegura que la gráfica siempre tenga espacio */
+  width: 100%;
+}
+
+.miembro-card.clickable {
+  cursor: pointer;
 }

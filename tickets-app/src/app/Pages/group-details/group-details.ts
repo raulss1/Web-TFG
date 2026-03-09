@@ -1,32 +1,80 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Route, Router, RouterLink } from '@angular/router';
 import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { HttpService } from '../../Services/Http/http-service';
+import { Ticket, UserData } from '../../Models/interfaces';
+import { ChartType } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
   selector: 'app-group-details',
-  imports: [CommonModule, MenuComponent, HeaderComponent, RouterLink],
+  imports: [CommonModule, MenuComponent, HeaderComponent, RouterLink, BaseChartDirective],
   templateUrl: './group-details.html',
   styleUrl: './group-details.css',
 })
-export class GroupDetailsPage {
+export class GroupDetailsPage implements OnInit {
 
   uuid: string = '';
   grupo: any = null;
   isLoading: boolean = true;
+  user: UserData | null = null;
+  public employeesBarChartLabels: string[] = [];
+  public employeesBarChartType: ChartType = 'bar'; 
+  
+  public employeesBarChartOptions: any = {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: {
+      x: { 
+        beginAtZero: true, 
+        ticks: { color: '#ffffff' },
+        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+      },
+      y: { 
+        ticks: { color: '#ffffff' },
+        grid: { display: false } // Ocultamos las rayas horizontales para que quede más limpio
+      }
+    },
+    plugins: {
+      legend: { display: false }, // Ocultamos la leyenda porque solo hay un color
+      tooltip: {
+        callbacks: {
+          label: (context: any) => {
+            return context.parsed.x + ' €'; // Añade el símbolo del euro al pasar el ratón
+          }
+        }
+      }
+    }
+  };
+
+  public employeesBarChartData: any[] = [
+    { data: [], label: 'Gasto Total (€)' }
+  ];
 
   constructor(
     private route: ActivatedRoute, 
     private http: HttpService, 
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
     // Leemos el ID que viene en la URL
     this.uuid = this.route.snapshot.paramMap.get('group_uuid')!;
+
+    this.http.getUserInfo().subscribe({
+      next: (res) => {
+        this.user = res;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error("Error al obtener usuario", err)
+    });
+
     this.cargarDetallesGrupo();
+    this.cargarGastosPorEmpleado(this.uuid)
   }
 
   cargarDetallesGrupo() {
@@ -66,5 +114,49 @@ export class GroupDetailsPage {
         }
       });
     }
+  }
+
+  cargarGastosPorEmpleado(group_uuid: string) {
+    this.http.get_group_expenses(group_uuid).subscribe({
+      next: (res: any[]) => {
+        const newLabels: string[] = [];
+        const newData: number[] = [];
+
+        res.forEach((empleado: any) => {
+          // Si el usuario tiene nombre puesto lo usamos, si no, usamos su username
+          const nombreCompleto = empleado.user__first_name 
+            ? `${empleado.user__first_name} ${empleado.user__last_name}` 
+            : empleado.user__username;
+          
+          newLabels.push(nombreCompleto);
+          
+          // Si total_gastado es null, lo convertimos a 0 para que la gráfica no falle
+          newData.push(empleado.total_gastado || 0); 
+        });
+
+        this.employeesBarChartLabels = newLabels;
+        
+        // Actualizamos los datos inyectando los colores de tu diseño
+        this.employeesBarChartData = [
+          { 
+            data: newData, 
+            label: 'Gasto Total (€)', 
+            backgroundColor: 'rgba(0, 242, 255, 0.6)', // Cian semi-transparente
+            borderColor: '#00f2ff', 
+            borderWidth: 1,
+            borderRadius: 4 // Bordes ligeramente redondeados (toque muy Pro)
+          }
+        ];
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error("Error al obtener los gastos por empleado", err);
+      }
+    });
+  }
+
+  mostrarEmpleado(user_id: number){
+    this.router.navigate(['/empleado', user_id]);
   }
 }
