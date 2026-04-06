@@ -4,6 +4,7 @@ import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { FormsModule } from '@angular/forms';
 import { HttpService } from '../../Services/Http/http-service';
+import Swal from "sweetalert2";
 
 @Component({
   selector: 'app-admin-solicitudes',
@@ -42,42 +43,72 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
     });
   }
 
-  // Función para aprobar (conectada al botón verde)
   aprobarSolicitud(id: number) {
-    if(confirm('¿Estás seguro de aprobar esta solicitud?')) {
-      this.http.accept_request(id).subscribe({
-        next: (res) =>{
-          console.log("aceptada")
-        },
-        error: (err) => {
-          console.log("ha habido un error")
-        }
-      })
+    Swal.fire({
+      title: '¿Aprobar solicitud?',
+      text: "¿Estás seguro de que deseas aprobar esta solicitud?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#2596be', // Usamos el color Cyan de tu marca
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Sí, aprobar',
+      cancelButtonText: 'Cancelar',
+      allowOutsideClick: false
+    }).then((result) => {
       
-      // 2. Una vez aprobada, le dices al servicio que recalcule el buzón
-      this.http.actualizarConteoBuzon(); 
-      
-      // (Magia: Al hacer esto, el Header cambiará el número rojo al instante frente a tus ojos)
-      
-      this.requests = this.requests.filter(req => req.id !== id);
-    }
+      // Si el usuario pulsó en "Sí, aprobar"
+      if (result.isConfirmed) {
+        
+        this.http.accept_request(id).subscribe({
+          next: (res) => {
+            // Mostramos un mensaje de éxito rápido
+            Swal.fire('¡Aprobada!', 'La solicitud ha sido aprobada correctamente.', 'success');
+            
+            // 2. Una vez aprobada, le dices al servicio que recalcule el buzón
+            this.http.actualizarConteoBuzon(); 
+            
+            // Truco visual: Quitamos la tarjeta de la vista SÓLO si hubo éxito
+            this.requests = this.requests.filter(req => req.id !== id);
+          },
+          error: (err) => {
+            Swal.fire('Error', 'Hubo un problema al aprobar la solicitud.', 'error');
+            console.error("ha habido un error", err);
+          }
+        });
+      }
+    });
   }
 
   // Función para rechazar (conectada al botón rojo)
   rechazarSolicitud(id: number) {
-    if(confirm('¿Deseas RECHAZAR esta solicitud?')) {
-      this.http.reject_request(id).subscribe({
-        next: (res) =>{
-          console.log("rechazada")
-        },
-        error: (err) => {
-          console.log("ha habido un error")
-        }
-      })
-      this.http.actualizarConteoBuzon(); 
+    Swal.fire({
+      title: '¿Rechazar solicitud?',
+      text: "¿Estás seguro de que deseas RECHAZAR esta solicitud? Esta acción no se puede deshacer.",
+      icon: 'warning', // Icono de advertencia porque es una acción destructiva
+      showCancelButton: true,
+      confirmButtonColor: '#d33', // El botón principal lo ponemos rojo
+      cancelButtonColor: '#6c757d', // El de cancelar en gris
+      confirmButtonText: 'Sí, rechazar',
+      cancelButtonText: 'Cancelar',
+      allowOutsideClick: false
+    }).then((result) => {
       
-      // Truco visual: Quitamos la tarjeta de la vista
-      this.requests = this.requests.filter(req => req.id !== id);
-    }
+      // Si el usuario pulsó en "Sí, rechazar"
+      if (result.isConfirmed) {
+        
+        this.http.reject_request(id).subscribe({
+          next: (res) => {
+            Swal.fire('¡Rechazada!', 'La solicitud ha sido denegada.', 'success');
+            
+            this.http.actualizarConteoBuzon(); 
+            this.requests = this.requests.filter(req => req.id !== id);
+          },
+          error: (err) => {
+            Swal.fire('Error', 'Hubo un problema al rechazar la solicitud.', 'error');
+            console.error("ha habido un error", err);
+          }
+        });
+      }
+    });
   }
 }

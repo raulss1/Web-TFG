@@ -20,7 +20,7 @@
             <p class="subtitle">Supervisor: <span class="highlight">{{ grupo.supervisor }}</span></p>
           </div>
           
-          <button class="btn-primary" (click)="invitarMiembro()">
+          <button class="btn-primary" (click)="abrirModalInvitacion()">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
             Añadir Miembro
           </button>
@@ -71,4 +71,34 @@
 
     </div>
   </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalInvitacion">
+    <div class="modal-card">
+      
+      <div class="modal-header">
+        <h3>Invitar al Grupo</h3>
+        <button class="close-btn" (click)="cerrarModalInvitacion()">✖</button>
+      </div>
+  
+      <div class="modal-body">
+        <p>Introduce el EMAIL del usuario que quieres invitar:</p>
+        <input 
+          type="email" 
+          [(ngModel)]="emailInvitacion" 
+          placeholder="ejemplo@correo.com"
+          class="custom-input"
+          (keyup.enter)="enviarInvitacion()" 
+        />
+      </div>
+  
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="cerrarModalInvitacion()">Cancelar</button>
+        <button class="btn-submit" (click)="enviarInvitacion()" [disabled]="!emailInvitacion.trim()">
+          Enviar Invitación
+        </button>
+      </div>
+  
+    </div>
+  </div>
+
 </div>

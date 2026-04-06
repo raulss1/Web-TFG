@@ -11,7 +11,7 @@
           <h2 class="page-title">Gestión de Grupos</h2>
           <p class="subtitle">Administra tus equipos o revisa los gastos de los grupos a los que perteneces.</p>
         </div>
-        <button class="btn-primary" *ngIf="user?.profile?.role === 'supervisor'" (click)="crearNuevoGrupo()">
+        <button class="btn-primary" *ngIf="user?.profile?.role === 'supervisor'" (click)="abrirModalGrupo()">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
           Crear Grupo
         </button>
@@ -32,6 +32,14 @@
           
           <div class="grupos-grid">
             <div class="grupo-card" *ngFor="let grupo of gruposSupervisados">
+              <div class="delete-icon" title="Eliminar grupo" (click)="eliminarGrupo(grupo.uuid); $event.stopPropagation()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+              </div>
               <div class="card-icon admin-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
@@ -65,4 +73,34 @@
 
     </div>
   </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalGrupo">
+    <div class="modal-card">
+      
+      <div class="modal-header">
+        <h3>Crear Nuevo Grupo</h3>
+        <button class="close-btn" (click)="cerrarModalGrupo()">✖</button>
+      </div>
+  
+      <div class="modal-body">
+        <p>Introduce el nombre del nuevo grupo:</p>
+        <input 
+          type="text" 
+          [(ngModel)]="nombreNuevoGrupo" 
+          placeholder="Ej: Departamento de Ventas"
+          class="custom-input"
+          (keyup.enter)="confirmarCreacionGrupo()" 
+        />
+      </div>
+  
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="cerrarModalGrupo()">Cancelar</button>
+        <button class="btn-submit" (click)="confirmarCreacionGrupo()" [disabled]="!nombreNuevoGrupo.trim()">
+          Crear Grupo
+        </button>
+      </div>
+  
+    </div>
+  </div>
+
 </div>

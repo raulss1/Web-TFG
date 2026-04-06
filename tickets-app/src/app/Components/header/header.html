@@ -32,7 +32,7 @@
 
     <div class="user-profile">
       <span class="user-name">{{ userName }}</span>
-      <div class="avatar-container">
+      <div class="avatar-container" routerLink="/perfil">
         <img [src]="profilePicture" alt="Profile" *ngIf="profilePicture; else placeholder">
         <ng-template #placeholder>
            <div class="placeholder-avatar">

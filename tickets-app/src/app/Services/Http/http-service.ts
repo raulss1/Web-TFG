@@ -298,6 +298,16 @@ export class HttpService {
     return this.http.post(api_url, body, { withCredentials:true });
   }
 
+  delete_group(uuid: string): Observable<any>{
+    const api_url = `${this.api_provider}deleteGroup/`;
+
+    const body = {
+      'uuid': uuid,
+    };
+
+    return this.http.post(api_url, body, { withCredentials:true });
+  }
+
   invite_member(group_uuid: string, email:string): Observable<any>{
     const api_url = `${this.api_provider}inviteMember/`;
 

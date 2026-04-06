@@ -7,10 +7,11 @@ import { HttpService } from '../../Services/Http/http-service';
 import { Ticket, UserData } from '../../Models/interfaces';
 import { ChartType } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-group-details',
-  imports: [CommonModule, MenuComponent, HeaderComponent, RouterLink, BaseChartDirective],
+  imports: [CommonModule, MenuComponent, HeaderComponent, RouterLink, BaseChartDirective, FormsModule],
   templateUrl: './group-details.html',
   styleUrl: './group-details.css',
 })
@@ -22,6 +23,8 @@ export class GroupDetailsPage implements OnInit {
   user: UserData | null = null;
   public employeesBarChartLabels: string[] = [];
   public employeesBarChartType: ChartType = 'bar'; 
+  mostrarModalInvitacion: boolean = false;
+  emailInvitacion: string = '';
   
   public employeesBarChartOptions: any = {
     responsive: true,
@@ -95,24 +98,32 @@ export class GroupDetailsPage implements OnInit {
     });
   }
 
-  invitarMiembro() {
-    // Ahora pedimos el Email o el Username (según lo que configuraste en Django)
-    const emailInput = prompt('Introduce el EMAIL del usuario que quieres invitar al grupo:');
-    
-    // Comprobamos que no esté vacío
-    if (emailInput && emailInput.trim() !== '') {
+  abrirModalInvitacion() {
+    this.emailInvitacion = '';
+    this.mostrarModalInvitacion = true;
+  }
 
-      this.http.invite_member(this.uuid, emailInput.trim()).subscribe({
+  cerrarModalInvitacion() {
+    this.mostrarModalInvitacion = false;
+  }
+
+  enviarInvitacion() {
+    if (this.emailInvitacion && this.emailInvitacion.trim() !== '') {
+      
+      this.http.invite_member(this.uuid, this.emailInvitacion.trim()).subscribe({
         next: (res) => {
           alert("¡Invitación enviada con éxito!");
+          this.cerrarModalInvitacion(); // Cerramos el modal
         },
         error: (err) => {
-          // Extraemos el error personalizado de Django, o ponemos uno genérico si falla otra cosa
           const mensajeError = err.error?.error || "Error al invitar al usuario. Comprueba tu conexión.";
           alert(mensajeError);
           console.error(err);
+          // Puedes decidir si cerrar el modal al haber error o dejarlo abierto para que corrija el email
+          this.cerrarModalInvitacion(); 
         }
       });
+
     }
   }
 

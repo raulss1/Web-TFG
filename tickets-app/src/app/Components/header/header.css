@@ -101,6 +101,7 @@
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.1);
   flex-shrink: 0; /* Evita que se aplaste */
+  cursor: pointer;
 }
 
 .avatar-container img {

@@ -249,3 +249,162 @@
 .member-card .btn-secondary:hover {
   background: rgba(25, 255, 52, 0.1);
 }
+
+/* Asegúrate de que tu tarjeta tenga position: relative; */
+.grupo-card {
+  position: relative; /* ¡Crucial para que la papelera se posicione bien! */
+  /* ... aquí irán los demás estilos que ya tuvieras para tu tarjeta ... */
+}
+
+/* Estilos de la papelera */
+.delete-icon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #ff3b30; /* Rojo brillante tipo Apple */
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+  z-index: 10; /* Nos aseguramos de que esté por encima de todo */
+}
+
+/* Efecto al pasar el ratón por encima (Hover) */
+.delete-icon:hover {
+  background-color: rgba(255, 59, 48, 0.1); /* Fondo rojizo semitransparente */
+  transform: scale(1.1); /* Se hace un 10% más grande */
+}
+
+/* Efecto al hacer clic */
+.delete-icon:active {
+  transform: scale(0.95);
+}
+
+/* Fondo oscuro detrás del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* Oscurece el fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Asegura que esté por encima de todo */
+  backdrop-filter: blur(3px); /* Toque moderno: difumina el fondo */
+}
+
+/* La tarjeta blanca del modal */
+.modal-card {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Animación para que aparezca suavemente */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.close-btn:hover {
+  color: #ff3b30;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-body p {
+  margin-top: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Para que el padding no desborde el input */
+  transition: border-color 0.2s;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: #2596be; /* El color cyan de tu app */
+  box-shadow: 0 0 0 3px rgba(37, 150, 190, 0.2);
+}
+
+.modal-footer {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background-color: #f9f9f9;
+}
+
+.btn-cancel {
+  padding: 10px 16px;
+  border: none;
+  background-color: transparent;
+  color: #666;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancel:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-submit {
+  padding: 10px 16px;
+  border: none;
+  background-color: #2596be; /* Color principal */
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #1a7a9c;
+}
+
+.btn-submit:disabled {
+  background-color: #a5d3e4;
+  cursor: not-allowed;
+}
