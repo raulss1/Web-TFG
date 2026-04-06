@@ -8,6 +8,7 @@ import { Ticket, UserData } from '../../Models/interfaces';
 import { ChartType } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-group-details',
@@ -112,12 +113,20 @@ export class GroupDetailsPage implements OnInit {
       
       this.http.invite_member(this.uuid, this.emailInvitacion.trim()).subscribe({
         next: (res) => {
-          alert("¡Invitación enviada con éxito!");
+          Swal.fire({
+            icon: 'success',
+            title: '¡Éxito!',
+            text: '¡Invitación enviada con éxito!',
+          });
           this.cerrarModalInvitacion(); // Cerramos el modal
         },
         error: (err) => {
           const mensajeError = err.error?.error || "Error al invitar al usuario. Comprueba tu conexión.";
-          alert(mensajeError);
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: mensajeError,
+          });
           console.error(err);
           // Puedes decidir si cerrar el modal al haber error o dejarlo abierto para que corrija el email
           this.cerrarModalInvitacion(); 

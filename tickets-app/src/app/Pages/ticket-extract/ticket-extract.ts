@@ -6,6 +6,7 @@ import { Ticket } from '../../Models/interfaces';
 import { CommonModule } from '@angular/common';
 import * as XLSX from 'xlsx';
 import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-ticket-extract',
@@ -52,7 +53,11 @@ export class TicketExtractPage {
       },
       error: (err) => {
         console.error('Error subiendo ticket:', err);
-        alert('Hubo un error al procesar el ticket. Inténtalo de nuevo.');
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Hubo un error al procesar el ticket. Inténtalo de nuevo.',
+        });
         this.isLoading = false;
       }
     })
@@ -67,7 +72,11 @@ export class TicketExtractPage {
   export_to_excel(){
 
     if (!this.ticketResult) {
-      alert("No hay datos para exportar.");
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No hay datos para exportar.',
+      });
       return;
     }
 
@@ -99,11 +108,19 @@ export class TicketExtractPage {
 
     this.http.update_ticket_info(datosLimpios, this.ticketResult.uuid).subscribe({
       next: (res: any) => {
-        alert("¡Ticket actualizado correctamente!");
+        Swal.fire({
+          icon: 'success',
+          title: 'Éxito',
+          text: '¡Ticket actualizado correctamente!',
+        });
       },
       error: (err: any) => {
         console.error("Error al actualizar:", err);
-        alert("Hubo un error al guardar los cambios.");
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Hubo un error al guardar los cambios.',
+        });
       }
     });
   }

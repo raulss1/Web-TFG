@@ -170,3 +170,30 @@ input:focus {
   color: var(--brand-cyan, #00f2ff);
   border: 2px solid var(--brand-cyan, #00f2ff);
 }
+
+/* --- Mensaje de Error Dinámico --- */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px; /* Para que no se pegue al botón de abajo */
+  padding: 10px 14px;
+  background-color: rgba(255, 59, 48, 0.1); 
+  border: 1px solid rgba(255, 59, 48, 0.3); 
+  border-radius: 8px;
+  color: #ff4d4d; 
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { 
+    opacity: 0; 
+    transform: translateY(-10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}

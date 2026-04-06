@@ -73,7 +73,11 @@ export class TicketNumPage implements OnInit {
   export_to_excel(){
   
       if (!this.ticketResult) {
-        alert("No hay datos para exportar.");
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'No hay datos para exportar.',
+        });
         return;
       }
       

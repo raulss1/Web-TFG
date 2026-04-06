@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpService } from '../../Services/Http/http-service';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -16,15 +16,16 @@ export class LoginPage implements OnInit {
 
   username = '';
   password = '';
+  
+  // Variable para controlar el mensaje de error en la vista
+  errorMessage: string = '';
 
-  constructor(private http: HttpService, private router: Router, private authService: SocialAuthService) {}
+  constructor(private http: HttpService, private router: Router, private authService: SocialAuthService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
-    // Escuchamos el estado de autenticación. 
-    // Esto NO hace login solo, solo prepara al componente para reaccionar 
-    // cuando el usuario interactúe con el botón de Google.
     this.authService.authState.subscribe((user: SocialUser) => {
       if (user) {
+        this.errorMessage = ''; // Limpiamos errores previos
         this.http.google_login(user.idToken!).subscribe({
           next: (res) => {
             console.log("¡Login en Django exitoso!", res);
@@ -33,15 +34,14 @@ export class LoginPage implements OnInit {
           error: (err) => {
             console.warn("Django devolvió un error, verificando si la sesión se creó de todos modos...", err);
             
-            // Si hay un error 500, a veces Django ha creado la sesión pero falló la respuesta JSON.
-            // Verificamos si realmente estamos logueados.
             this.http.verify_session().subscribe(isLoggedIn => {
               if (isLoggedIn) {
                 console.log("Sesión confirmada a pesar del error previo.");
                 this.router.navigate(['']);
               } else {
                 console.error("Login fallido:", err);
-                alert('Hubo un problema al conectar con el servidor.');
+                // Asignamos el error en vez de usar alert()
+                this.errorMessage = 'Hubo un problema de conexión con Google o el servidor.';
               }
             });
           }
@@ -51,12 +51,23 @@ export class LoginPage implements OnInit {
   }
 
   onLogin() {
+    this.errorMessage = ''; // Limpiamos el error al intentar de nuevo
+
     this.http.login(this.username, this.password).subscribe({
       next: (res) => {
         this.router.navigate([''])
       },
       error: (err) => {
-        alert('Usuario o contraseña incorrectos');
+        // Evaluamos el tipo de error devuelto por tu backend
+        if (err.status === 400 || err.status === 401) {
+          this.errorMessage = 'Usuario o contraseña incorrectos.';
+        } else if (err.status === 0) {
+          this.errorMessage = 'No hay conexión con el servidor. Revisa tu internet.';
+        } else {
+          this.errorMessage = 'Ha ocurrido un error inesperado. Inténtalo más tarde.';
+        }
+
+        this.cdr.detectChanges();
       }
     })
   }

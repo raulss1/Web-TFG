@@ -35,7 +35,11 @@ export class GroupsPage implements OnInit {
         this.user = res
       },
       error: (err) => {
-        alert(err)
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: err.message || err,
+        });
       }
     })
   }

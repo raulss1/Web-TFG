@@ -3,6 +3,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HeaderComponent } from '../../Components/header/header';
 import { MenuComponent } from '../../Components/menu/menu';
 import { HttpService } from '../../Services/Http/http-service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-mis-respuestas',
@@ -46,27 +47,44 @@ export class MisRespuestasPage implements OnInit {
 
   // Métodos para los botones
   aceptarInvitacion(id: number) {
-    if (confirm("¿Seguro que quieres unirte a este grupo?")) {
-      // Pasa un objeto con el ID
-      this.http.accept_group_invitation(id).subscribe({
-        next: (res) => {
-          alert("¡Te has unido al grupo con éxito!");
-          this.cargarInvitaciones(); // Recargamos para que desaparezca la invitación
-        },
-        error: (err) => alert("Error al aceptar la invitación.")
-      });
-    }
+    Swal.fire({
+      title: '¿Seguro?',
+      text: '¿Seguro que quieres unirte a este grupo?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, unirme',
+      cancelButtonText: 'Cancelar',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.http.accept_group_invitation(id).subscribe({
+          next: (res) => {
+            Swal.fire('¡Éxito!', '¡Te has unido al grupo con éxito!', 'success');
+            this.cargarInvitaciones();
+          },
+          error: (err) => Swal.fire('Error', 'Error al aceptar la invitación.', 'error'),
+        });
+      }
+    });
   }
 
   rechazarInvitacion(id: number) {
-    if (confirm("¿Quieres rechazar esta invitación?")) {
-      this.http.reject_group_invitation(id).subscribe({
-        next: (res) => {
-          alert("Invitación rechazada.");
-          this.cargarInvitaciones(); // Recargamos
-        },
-        error: (err) => alert("Error al rechazar la invitación.")
-      });
-    }
+    Swal.fire({
+      title: '¿Seguro?',
+      text: '¿Quieres rechazar esta invitación?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, rechazar',
+      cancelButtonText: 'Cancelar',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.http.reject_group_invitation(id).subscribe({
+          next: (res) => {
+            Swal.fire('Rechazada', 'Invitación rechazada.', 'info');
+            this.cargarInvitaciones();
+          },
+          error: (err) => Swal.fire('Error', 'Error al rechazar la invitación.', 'error'),
+        });
+      }
+    });
   }
 }

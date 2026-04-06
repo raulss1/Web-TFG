@@ -61,7 +61,11 @@ export class PerfilPage implements OnInit {
           this.cdr.detectChanges();
         },
         error: (err) => {
-          alert(err);
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: err.message || err,
+          });
         }
       })
     }
@@ -98,7 +102,11 @@ export class PerfilPage implements OnInit {
         });
       },
       error: (err) => {
-        alert("No se pudo cerrar sesión")
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'No se pudo cerrar sesión',
+        });
         this.route.navigate(['/login'])
       }
     })

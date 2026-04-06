@@ -37,7 +37,11 @@ export class AdminSolicitudesPage implements OnInit { // Implementamos OnInit
       },
       error: (err) => {
         console.error("Error al obtener las solicitudes:", err);
-        alert("Hubo un problema al cargar las solicitudes.");
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Hubo un problema al cargar las solicitudes.',
+        });
         this.isLoading = false; // Apagamos el spinner aunque falle
       }
     });

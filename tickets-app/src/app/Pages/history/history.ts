@@ -7,6 +7,7 @@ import { MenuComponent } from '../../Components/menu/menu';
 import { HeaderComponent } from '../../Components/header/header';
 import { RouterLink } from '@angular/router';
 import * as XLSX from 'xlsx';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-history',
@@ -41,8 +42,12 @@ export class HistoryPage implements OnInit{
 
   export_to_excel(){
   
-      if (!this.tickets) {
-        alert("No hay datos para exportar.");
+      if (!this.tickets || this.tickets.length === 0) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'No hay datos para exportar.',
+        });
         return;
       }
 
