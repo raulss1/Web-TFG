@@ -233,3 +233,36 @@
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+
+.btn-filter-modal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: black;
+  border: 1px solid black;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-filter-modal:hover {
+  background-color: #393939;
+}
+
+.btn-link-error {
+  background: none;
+  border: none;
+  color: #ef4444;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 0.9rem;
+}
+
+/* Ajustes para el formulario dentro del SweetAlert */
+.swal2-input {
+  margin: 10px auto !important;
+  width: 90% !important;
+}

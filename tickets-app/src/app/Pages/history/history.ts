@@ -8,6 +8,7 @@ import { HeaderComponent } from '../../Components/header/header';
 import { RouterLink } from '@angular/router';
 import * as XLSX from 'xlsx';
 import Swal from 'sweetalert2';
+import { tick } from '@angular/core/testing';
 
 @Component({
   selector: 'app-history',
@@ -15,18 +16,26 @@ import Swal from 'sweetalert2';
   templateUrl: './history.html',
   styleUrl: './history.css',
 })
-export class HistoryPage implements OnInit{
+export class HistoryPage implements OnInit {
+  tickets: Ticket[] = [];
+  filterTickets: Ticket[] = [];
+  isLoading: boolean = true;
+  isFiltered: boolean = false;
+  filtrosAplicados = {
+    company: '',
+    minTotal: '',
+    maxTotal: '',
+    minDate: '',
+    maxDate: ''
+  };
 
-    tickets: Ticket[] = [];
-    isLoading: boolean = true;
+  constructor(private http: HttpService, private cdr: ChangeDetectorRef) {}
 
-    constructor(private http: HttpService, private cdr: ChangeDetectorRef){}
+  ngOnInit() {
+    this.getUserTickets();
+  }
 
-    ngOnInit() {
-      this.getUserTickets();
-    }
-
-    getUserTickets(){
+  getUserTickets(){
       this.http.getAllUserTickets().subscribe({
         next: (res: any) => {
           this.tickets = res;
@@ -70,5 +79,81 @@ export class HistoryPage implements OnInit{
       XLSX.utils.book_append_sheet(workbook, worksheet, 'Ticket');
   
       XLSX.writeFile(workbook, `Resumen_${fechaFormateada}.xlsx`);
+  }
+
+  filter(filtros: any) {
+    this.filtrosAplicados = filtros;
+    let resultados = [...this.tickets];
+
+    // Filtro por Empresa (Nombre)
+    if (filtros.company) {
+      resultados = resultados.filter(t => 
+        t.company_name?.toLowerCase().includes(filtros.company.toLowerCase())
+      );
+    }
+
+    // Filtro por Rango de Total
+    if (filtros.minTotal) {
+      resultados = resultados.filter(t => t.total! >= Number(filtros.minTotal));
+    }
+    if (filtros.maxTotal) {
+      resultados = resultados.filter(t => t.total! <= Number(filtros.maxTotal));
+    }
+
+    // Filtro por Rango de Fechas
+    // Nota: Asumimos que t.date viene en formato 'YYYY-MM-DD' o similar comparable
+    if (filtros.minDate) {
+      resultados = resultados.filter(t => t.date! >= filtros.minDate);
+    }
+    if (filtros.maxDate) {
+      resultados = resultados.filter(t => t.date! <= filtros.maxDate);
+    }
+
+    this.filterTickets = resultados;
+    this.isFiltered = true;
+    this.cdr.detectChanges();
+  }
+
+  resetFilter() {
+    this.isFiltered = false;
+    this.filterTickets = [];
+    this.filtrosAplicados = { company: '', minTotal: '', maxTotal: '', minDate: '', maxDate: '' };
+  }
+
+  abrirModalFiltros() {
+    Swal.fire({
+      title: 'Filtrar por Rangos',
+      html: `
+        <div style="text-align: left; display: flex; flex-direction: column; gap: 10px;">
+          <label><b>Empresa</b></label>
+          <input id="f-company" class="swal2-input" style="margin: 0" value="${this.filtrosAplicados.company}">
+          
+          <label><b>Rango de Precio (€)</b></label>
+          <div style="display: flex; gap: 5px;">
+            <input id="f-minTotal" type="number" class="swal2-input" style="margin: 0" placeholder="Min" value="${this.filtrosAplicados.minTotal}">
+            <input id="f-maxTotal" type="number" class="swal2-input" style="margin: 0" placeholder="Max" value="${this.filtrosAplicados.maxTotal}">
+          </div>
+          
+          <label><b>Rango de Fechas</b></label>
+          <div style="display: flex; gap: 5px;">
+            <input id="f-minDate" type="date" class="swal2-input" style="margin: 0" value="${this.filtrosAplicados.minDate}">
+            <input id="f-maxDate" type="date" class="swal2-input" style="margin: 0" value="${this.filtrosAplicados.maxDate}">
+          </div>
+        </div>
+      `,
+      preConfirm: () => {
+        return {
+          company: (document.getElementById('f-company') as HTMLInputElement).value,
+          minTotal: (document.getElementById('f-minTotal') as HTMLInputElement).value,
+          maxTotal: (document.getElementById('f-maxTotal') as HTMLInputElement).value,
+          minDate: (document.getElementById('f-minDate') as HTMLInputElement).value,
+          maxDate: (document.getElementById('f-maxDate') as HTMLInputElement).value
+        }
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.filter(result.value);
+      }
+    });
   }
 }
