@@ -58,15 +58,27 @@ export class LoginPage implements OnInit {
         this.router.navigate([''])
       },
       error: (err) => {
-        // Evaluamos el tipo de error devuelto por tu backend
-        if (err.status === 400 || err.status === 401) {
-          this.errorMessage = 'Usuario o contraseña incorrectos.';
-        } else if (err.status === 0) {
-          this.errorMessage = 'No hay conexión con el servidor. Revisa tu internet.';
-        } else {
-          this.errorMessage = 'Ha ocurrido un error inesperado. Inténtalo más tarde.';
-        }
+        const errorArray = err.error?.non_field_errors;
+        const backendMessage = (errorArray && errorArray.length > 0) ? errorArray[0] : "";
 
+        if (err.status === 0) {
+          // Handle network/CORS issues first
+          this.errorMessage = 'No hay conexión con el servidor. Revisa tu internet.';
+        } 
+        else if (typeof backendMessage === 'string') {
+          if (backendMessage.includes("Invalid credentials.")) {
+            this.errorMessage = "Usuario o contraseña incorrecta";
+          } 
+          else if (backendMessage.includes("E-mail is not verified.")) {
+            this.errorMessage = "Email no verificado";
+          } 
+          else {
+            this.errorMessage = 'Ha ocurrido un error inesperado.';
+          }
+        } 
+        else {
+          this.errorMessage = 'Ha ocurrido un error inesperado.';
+        }
         this.cdr.detectChanges();
       }
     })
