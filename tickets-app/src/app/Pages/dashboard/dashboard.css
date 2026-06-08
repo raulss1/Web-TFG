@@ -1,67 +1,280 @@
 :host {
-  /* Variables heredadas (asegúrate de que estén disponibles globalmente o defínelas aquí) */
   --bg-gradient-start: #4D0069;
   --bg-gradient-end: #0E0019;
   --text-color: #ffffff;
   --brand-cyan: #00f2ff;
+  --brand-purple: #a855f7;
   --input-bg: rgba(255, 255, 255, 0.05);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.1);
 }
+
+/* ── Layout base ─────────────────────────────────────────────────────────── */
 
 .content {
   display: flex;
-  height: calc(100vh - 70px); /* Restamos la altura del header */
-  overflow: hidden; /* Evita scrolls dobles */
+  height: calc(100vh - 70px);
+  overflow: hidden;
 }
 
 .principal {
-  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  flex: 1;
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-  padding: 40px;
-  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  padding: 32px 40px;
+  overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  flex-direction: column; /* <--- Esto hace que se apilen hacia abajo */
-  align-items: center;    /* Centra las tarjetas horizontalmente */
-  gap: 40px;
+  flex-direction: column;
+  gap: 24px;
 }
+
+/* ── KPIs ────────────────────────────────────────────────────────────────── */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+
+.kpi-card:hover {
+  border-color: rgba(0, 242, 255, 0.35);
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.kpi-sub {
+  font-size: 12px;
+}
+
+.kpi-sub.up    { color: #00f2aa; }
+.kpi-sub.down  { color: #ff6b6b; }
+.kpi-sub.neutral { color: rgba(255, 255, 255, 0.35); }
+
+/* ── Tarjetas de gráfico ─────────────────────────────────────────────────── */
 
 .chart-wrapper {
-  background: rgba(255, 255, 255, 0.05); /* Fondo semitransparente como en tus inputs */
+  background: var(--card-bg);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
   border-radius: 15px;
-  padding: 30px;
-  width: 100%;
-  max-width: 900px; /* Evita que sea gigante en pantallas grandes */
-  margin: 0 auto; /* Lo centra */
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  padding: 24px;
+  transition: border-color 0.2s;
 }
 
-.chart-container {
-  position: relative;
-  height: 400px; /* Altura fija obligatoria para Chart.js */
-  width: 100%;
+.chart-wrapper:hover {
+  border-color: rgba(0, 242, 255, 0.25);
 }
 
 .chart-header {
   display: flex;
-  justify-content: space-between; /* Separa los elementos a los extremos */
-  align-items: center;            /* Los centra verticalmente */
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
 }
 
 .chart-header h2 {
-  margin-bottom: 0; /* Quitamos el margin que tenías antes en el h2 suelto */
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-/* Estilos cyberpunk para el desplegable */
+.chart-container {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+
+/* ── Grid de dos columnas ────────────────────────────────────────────────── */
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ── Barras horizontales (top empresas) ──────────────────────────────────── */
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  width: 90px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-cyan), var(--brand-purple));
+  transition: width 0.6s ease;
+}
+
+.bar-val {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  width: 60px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Últimos tickets ─────────────────────────────────────────────────────── */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 6px var(--brand-cyan);
+}
+
+.activity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activity-company {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.activity-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.activity-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* ── Mini-gráfico de actividad ───────────────────────────────────────────── */
+
+/* La tarjeta que contiene el mini-gráfico no necesita altura fija,
+   que crezca con su contenido igual que la de "Últimos tickets" */
+.mini-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 160px;   /* antes 80px, ahora ocupa más */
+  padding: 0 4px;
+  flex: 1;
+}
+
+.mini-bar {
+  flex: 1;
+  min-height: 4px;
+  background: rgba(0, 242, 255, 0.2);
+  border-radius: 3px 3px 0 0;
+  transition: background 0.3s, height 0.5s ease;
+}
+
+.mini-bar.active {
+  background: var(--brand-cyan);
+  box-shadow: 0 0 8px rgba(0, 242, 255, 0.5);
+}
+
+.mini-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px 0;
+}
+
+.mini-labels span {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.mini-labels .active-label {
+  color: var(--brand-cyan);
+  font-weight: 600;
+}
+
+/* ── Selector de año ─────────────────────────────────────────────────────── */
+
 .year-selector select {
   background: var(--input-bg);
   color: var(--text-color);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 15px;
+  padding: 6px 14px;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-family: inherit;
   outline: none;
   cursor: pointer;
@@ -74,8 +287,38 @@
   box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
 }
 
-/* Opciones dentro del desplegable (el fondo negro puro suele ser mejor porque los select nativos son rebeldes de estilizar) */
 .year-selector select option {
-  background: #0E0019; 
+  background: #0E0019;
   color: white;
+}
+
+/* ── Estado vacío ────────────────────────────────────────────────────────── */
+
+.empty-msg {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .principal {
+    padding: 20px;
+  }
 }

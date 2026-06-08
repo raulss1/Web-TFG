@@ -5,59 +5,165 @@
 
   <div class="principal">
 
+    <!-- ── KPIs ─────────────────────────────────────────────────────────── -->
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <span class="kpi-label">Gasto total ({{ selectedYearBartChart }})</span>
+        <span class="kpi-value">{{ totalSpentYear | number:'1.2-2' }} €</span>
+        <span class="kpi-sub neutral">Año completo</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Gasto este mes</span>
+        <span class="kpi-value">{{ totalSpentMonth | number:'1.2-2' }} €</span>
+        <span class="kpi-sub neutral">{{ ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][currentMonthIndex] }}</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Tickets digitalizados</span>
+        <span class="kpi-value">{{ totalTickets }}</span>
+        <span class="kpi-sub neutral">Total acumulado</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Empresas distintas</span>
+        <span class="kpi-value">{{ totalCompanies }}</span>
+        <span class="kpi-sub neutral">En {{ selectedYearRadarChart }}</span>
+      </div>
+
+    </div>
+
+    <!-- ── Fila 1: Top empresas + Últimos tickets ────────────────────────── -->
+    <div class="two-col-grid">
+
+      <!-- Top empresas (barras horizontales) -->
+      <div class="chart-wrapper">
+        <div class="chart-header">
+          <h2>Top empresas</h2>
+          <div class="year-selector">
+            <select [(ngModel)]="selectedYearRadarChart" (change)="get_expenses_per_company()">
+              <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <ng-container *ngIf="topCompanies.length > 0; else noCompanies">
+            <div class="bar-row" *ngFor="let company of topCompanies">
+              <span class="bar-label">{{ company.company_name }}</span>
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="company.percentage"></div>
+              </div>
+              <span class="bar-val">{{ company.total_spent | number:'1.2-2' }} €</span>
+            </div>
+          </ng-container>
+          <ng-template #noCompanies>
+            <p class="empty-msg">Sin datos para este año.</p>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- Últimos tickets -->
+      <div class="chart-wrapper">
+        <div class="chart-header">
+          <h2>Últimos tickets</h2>
+        </div>
+
+        <div class="activity-list">
+          <ng-container *ngIf="recentTickets.length > 0; else noTickets">
+            <div class="activity-item" *ngFor="let ticket of recentTickets">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-company">{{ ticket.company_name || 'Sin nombre' }}</span>
+                <span class="activity-date">{{ ticket.relativeDate }}</span>
+              </div>
+              <span class="activity-amount">{{ ticket.total | number:'1.2-2' }} €</span>
+            </div>
+          </ng-container>
+          <ng-template #noTickets>
+            <p class="empty-msg">Aún no hay tickets registrados.</p>
+          </ng-template>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Fila 2: Gráfico de línea mensual ──────────────────────────────── -->
     <div class="chart-wrapper">
-      
       <div class="chart-header">
-        <h2>Resumen de Gastos Mensuales</h2>
-        
+        <h2>Resumen de gastos mensuales</h2>
         <div class="year-selector">
           <select [(ngModel)]="selectedYearBartChart" (change)="get_expenses_per_month()">
-            <option *ngFor="let year of availableYears" [value]="year">
-              {{ year }}
-            </option>
+            <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
           </select>
         </div>
       </div>
-      
+
       <div class="chart-container">
         <canvas baseChart
-            [datasets]="barChartData"
-            [labels]="barChartLabels"
-            [options]="barChartOptions"
-            [legend]="barChartLegend"
-            
-            [type]="barChartType" 
-            
-            (chartHover)="chartHovered($event)"
-            (chartClick)="chartClicked($event)">
+          [datasets]="barChartData"
+          [labels]="barChartLabels"
+          [options]="barChartOptions"
+          [legend]="barChartLegend"
+          [type]="barChartType"
+          (chartHover)="chartHovered($event)"
+          (chartClick)="chartClicked($event)">
         </canvas>
       </div>
     </div>
 
-    <div class="chart-wrapper" style="margin-top: 30px;">
-        <div class="chart-header">
-            <h2>Gastos por Compañía</h2>
+    <!-- ── Fila 3: Mini-gráfico de actividad + Radar ─────────────────────── -->
+    <div class="two-col-grid">
 
-            <div class="year-selector">
-                <select [(ngModel)]="selectedYearRadarChart" (change)="get_expenses_per_company()">
-                    <option *ngFor="let year of availableYears" [value]="year">
-                    {{ year }}
-                    </option>
-                </select>
-            </div>
+      <!-- Mini-gráfico de actividad anual -->
+      <div class="chart-wrapper mini-chart-wrapper">
+        <div class="chart-header">
+          <h2>Actividad por mes</h2>
         </div>
-  
+
+        <div class="mini-chart">
+          <div
+            class="mini-bar"
+            *ngFor="let height of miniChartHeights; let i = index"
+            [class.active]="i === currentMonthIndex"
+            [style.height.%]="height">
+          </div>
+        </div>
+
+        <div class="mini-labels">
+          <span
+            *ngFor="let label of ['E','F','M','A','M','J','J','A','S','O','N','D']; let i = index"
+            [class.active-label]="i === currentMonthIndex">
+            {{ label }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Radar chart -->
+      <div class="chart-wrapper">
+        <div class="chart-header">
+          <h2>Gastos por compañía</h2>
+          <div class="year-selector">
+            <select [(ngModel)]="selectedYearRadarChart" (change)="get_expenses_per_company()">
+              <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
+            </select>
+          </div>
+        </div>
+
         <div class="chart-container">
-            <canvas baseChart
-                [datasets]="radarChartData"
-                [labels]="radarChartLabels"
-                [options]="radarChartOptions"
-                [legend]="barChartLegend"
-                [type]="'radar'" 
-                (chartHover)="chartHovered($event)"
-                (chartClick)="chartClicked($event)">
-            </canvas>
+          <canvas baseChart
+            [datasets]="radarChartData"
+            [labels]="radarChartLabels"
+            [options]="radarChartOptions"
+            [legend]="barChartLegend"
+            [type]="'radar'"
+            (chartHover)="chartHovered($event)"
+            (chartClick)="chartClicked($event)">
+          </canvas>
         </div>
+      </div>
+
     </div>
 
   </div>
