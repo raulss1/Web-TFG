@@ -1,10 +1,10 @@
-# Tickets App - Frontend de Gestión de Gastos
+# DataTicket
 
 Plataforma web diseñada para la digitalización y gestión automatizada de tickets de gastos. Utiliza tecnologías modernas de frontend para facilitar la extracción de datos de comprobantes físicos, permitiendo un control financiero eficiente tanto a nivel individual como empresarial.
 
 ## Descripción General
 
-**Tickets App** es una solución integral para el manejo de facturas y tickets. El sistema permite a los usuarios centralizar sus gastos en un solo lugar, eliminando la necesidad de conservar papeles físicos y reduciendo el error humano en la contabilidad.
+**DataTicket** es una solución integral para el manejo de facturas y tickets. El sistema permite a los usuarios centralizar sus gastos en un solo lugar, eliminando la necesidad de conservar papeles físicos y reduciendo el error humano en la contabilidad.
 
 *   **¿Qué hace?**: Permite la carga de imágenes de tickets, visualiza la información extraída (empresa, CIF, importe total, base imponible, IGIC/IVA, fecha), gestiona un historial de transacciones y permite la administración de grupos de trabajo.
 *   **Entradas**:
@@ -72,7 +72,7 @@ FrontendWeb/
     ```
 4.  Iniciar el servidor de desarrollo:
     ```bash
-    npm start
+    npm start o ng serve
     ```
 5.  Acceder a la aplicación en `http://localhost:4200/`.
 
