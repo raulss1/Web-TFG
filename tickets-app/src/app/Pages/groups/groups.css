@@ -6,43 +6,37 @@
   --card-bg: rgba(255, 255, 255, 0.05);
 }
 
-/* --- ESTRUCTURA PRINCIPAL --- */
 .content {
   display: flex;
   height: calc(100vh - 70px);
   overflow: hidden;
-  /* 1. MUDAMOS EL FONDO AQUÍ: Esta caja no hace scroll, así que el degradado será perfecto y fijo */
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
 }
 
 .principal {
   flex: 1;
-  /* 2. QUITAMOS EL FONDO DE AQUÍ: Lo dejamos transparente (que es su valor por defecto) */
   background: transparent; 
   padding: 40px;
   overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  justify-content: center; /* Centrado horizontal */
+  justify-content: center;
   align-items: flex-start;
 }
-/* --- 2. El Contenedor Oscuro ("La Ventana") --- */
+
 .grupos-container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  background: rgba(0, 0, 0, 0.2); /* Este es el fondo oscuro de tu foto */
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 16px;
   padding: 30px;
   display: flex;
   flex-direction: column;
-  /* Crece para ocupar todo el alto de la pantalla disponible */
-  flex: 1; 
-  /* Todo lo que sobresalga de la caja, se oculta (para respetar los bordes redondeados) */
+  flex: 1;
   overflow: hidden; 
 }
 
-/* Evitamos que la cabecera se aplaste al hacer scroll */
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -50,42 +44,37 @@
   margin-bottom: 30px;
   flex-wrap: wrap;
   gap: 20px;
-  flex-shrink: 0; /* Asegura que la cabecera no encoja */
+  flex-shrink: 0;
 }
 
-/* --- 3. ¡LA MAGIA DEL SCROLL INTERNO! --- */
 .grupos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 25px;
   
-  /* Toma todo el espacio que sobra debajo de la cabecera */
   flex: 1; 
-  /* Si hay muchas tarjetas, crea un scroll SOLO en esta zona */
   overflow-y: auto; 
-  
-  /* Espaciado para que no se peguen a los bordes al hacer scroll */
+
   padding-right: 15px; 
   padding-bottom: 20px;
 }
 
-/* --- 4. Personalizar la barra de Scroll (Toque Premium) --- */
 .grupos-grid::-webkit-scrollbar {
   width: 8px;
 }
 
 .grupos-grid::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05); /* Carril oscuro */
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 10px;
 }
 
 .grupos-grid::-webkit-scrollbar-thumb {
-  background: var(--brand-cyan); /* La barrita en color cyan */
+  background: var(--brand-cyan);
   border-radius: 10px;
 }
 
 .grupos-grid::-webkit-scrollbar-thumb:hover {
-  background: #00c2cc; /* Brilla al pasar el ratón */
+  background: #00c2cc;
 }
 
 .page-title {
@@ -101,7 +90,6 @@
   font-size: 15px;
 }
 
-/* --- Botones --- */
 .btn-primary {
   display: flex;
   align-items: center;
@@ -182,7 +170,6 @@
   margin: 0;
 }
 
-/* --- Estado Vacío --- */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
@@ -206,7 +193,7 @@
   margin: 0;
 }
 
-/* --- Títulos Separadores --- */
+
 .section-divider {
   font-size: 1.3rem;
   color: var(--brand-cyan, #00f2ff);
@@ -218,7 +205,6 @@
   letter-spacing: 1px;
 }
 
-/* Área para que el scroll cubra ambas secciones juntas */
 .grupos-scroll-area {
   flex: 1;
   overflow-y: auto;
@@ -230,14 +216,13 @@
 .grupos-scroll-area::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
 .grupos-scroll-area::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
 
-/* Diferenciadores visuales para las tarjetas (Opcional) */
 .admin-icon {
   background: rgba(0, 242, 255, 0.1);
   color: var(--brand-cyan, #00f2ff);
 }
 
 .member-icon {
-  background: rgba(25, 255, 52, 0.1); /* Verde para miembros */
+  background: rgba(25, 255, 52, 0.1);
   color: var(--brand-green, #19ff34);
 }
 
@@ -250,18 +235,15 @@
   background: rgba(25, 255, 52, 0.1);
 }
 
-/* Asegúrate de que tu tarjeta tenga position: relative; */
 .grupo-card {
-  position: relative; /* ¡Crucial para que la papelera se posicione bien! */
-  /* ... aquí irán los demás estilos que ya tuvieras para tu tarjeta ... */
+  position: relative;
 }
 
-/* Estilos de la papelera */
 .delete-icon {
   position: absolute;
   top: 12px;
   left: 12px;
-  color: #ff3b30; /* Rojo brillante tipo Apple */
+  color: #ff3b30;
   cursor: pointer;
   padding: 6px;
   border-radius: 50%;
@@ -269,36 +251,32 @@
   justify-content: center;
   align-items: center;
   transition: all 0.2s ease-in-out;
-  z-index: 10; /* Nos aseguramos de que esté por encima de todo */
+  z-index: 10;
 }
 
-/* Efecto al pasar el ratón por encima (Hover) */
 .delete-icon:hover {
-  background-color: rgba(255, 59, 48, 0.1); /* Fondo rojizo semitransparente */
-  transform: scale(1.1); /* Se hace un 10% más grande */
+  background-color: rgba(255, 59, 48, 0.1);
+  transform: scale(1.1);
 }
 
-/* Efecto al hacer clic */
 .delete-icon:active {
   transform: scale(0.95);
 }
 
-/* Fondo oscuro detrás del modal */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6); /* Oscurece el fondo */
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Asegura que esté por encima de todo */
-  backdrop-filter: blur(3px); /* Toque moderno: difumina el fondo */
+  z-index: 1000;
+  backdrop-filter: blur(3px);
 }
 
-/* La tarjeta blanca del modal */
 .modal-card {
   background-color: #ffffff;
   width: 90%;
@@ -309,7 +287,6 @@
   animation: fadeIn 0.3s ease;
 }
 
-/* Animación para que aparezca suavemente */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -357,13 +334,13 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 1rem;
-  box-sizing: border-box; /* Para que el padding no desborde el input */
+  box-sizing: border-box;
   transition: border-color 0.2s;
 }
 
 .custom-input:focus {
   outline: none;
-  border-color: #2596be; /* El color cyan de tu app */
+  border-color: #2596be;
   box-shadow: 0 0 0 3px rgba(37, 150, 190, 0.2);
 }
 
@@ -392,7 +369,7 @@
 .btn-submit {
   padding: 10px 16px;
   border: none;
-  background-color: #2596be; /* Color principal */
+  background-color: #2596be;
   color: white;
   border-radius: 6px;
   cursor: pointer;

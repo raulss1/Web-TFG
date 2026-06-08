@@ -8,7 +8,6 @@
   --brand-green: #19ff34;
 }
 
-/* --- ESTRUCTURA PRINCIPAL (Consistente con Dashboard y History) --- */
 .content {
   display: flex;
   height: calc(100vh - 70px); /* Ajuste para el header */
@@ -23,10 +22,9 @@
   color: var(--text-color);
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centra la tarjeta horizontalmente */
+  align-items: center;
 }
 
-/* --- Contenedor Principal --- */
 .supervisor-container {
   color: var(--text-color);
   width: 100%;
@@ -38,7 +36,6 @@
   align-items: center;
 }
 
-/* --- Cabecera de la página --- */
 .header {
   width: 100%;
   max-width: 600px;
@@ -55,7 +52,6 @@
   padding-left: 15px;
 }
 
-/* --- La tarjeta del formulario --- */
 .supervisor-card {
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -64,7 +60,7 @@
   max-width: 600px;
   padding: 40px 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px); /* Efecto cristal */
+  backdrop-filter: blur(10px);
 }
 
 .card-header {
@@ -93,7 +89,6 @@
   line-height: 1.6;
 }
 
-/* --- Formulario y Controles --- */
 .form-group {
   margin-bottom: 20px;
 }
@@ -121,7 +116,7 @@
 
 .form-control {
   width: 100%;
-  background-color: rgba(0, 0, 0, 0.3); /* Fondo oscuro para inputs */
+  background-color: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-color);
   border-radius: 8px;
@@ -132,7 +127,6 @@
   box-sizing: border-box;
 }
 
-/* Para el select, cambiamos el color de las opciones */
 .form-control option {
   background-color: var(--bg-gradient-end);
   color: var(--text-color);
@@ -149,7 +143,6 @@
   box-shadow: 0 0 0 2px rgba(0, 242, 255, 0.2);
 }
 
-/* --- Custom Checkbox --- */
 .checkbox-group {
   margin-top: 15px;
 }
@@ -203,7 +196,6 @@
   line-height: 1.5;
 }
 
-/* --- Divisor --- */
 .divider {
   border: 0;
   height: 1px;
@@ -211,7 +203,6 @@
   margin: 25px 0;
 }
 
-/* --- Botones --- */
 .form-actions {
   display: flex;
   justify-content: flex-end;

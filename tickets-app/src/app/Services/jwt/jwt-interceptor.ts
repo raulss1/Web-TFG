@@ -18,7 +18,6 @@ export class JwtInterceptor implements HttpInterceptor {
 
     return next.handle(request).pipe(
       catchError((error) => {
-        // No intentamos refrescar si es login o si ya es la propia petición de refresco
         const isAuthRequest = request.url.includes('login') || request.url.includes('token/refresh');
 
         if (error instanceof HttpErrorResponse && error.status === 401 && !isAuthRequest) {
@@ -37,20 +36,16 @@ export class JwtInterceptor implements HttpInterceptor {
       return this.http.refreshToken().pipe(
         switchMap(() => {
           this.isRefreshing = false;
-          this.refreshTokenSubject.next(true); // Avisamos a las peticiones en cola de que ya pueden pasar
+          this.refreshTokenSubject.next(true);
           
-          // Reintentamos la petición original que había fallado (ahora con la cookie renovada)
           return next.handle(request.clone({ withCredentials: true }));
         }),
         catchError((err) => {
           this.isRefreshing = false;
-          // Si el refresco también falla (pasaron las 12 horas), el Guard o el componente manejarán el error
-          // this.router.navigate(['/login']);
           return throwError(() => err);
         })
       );
     } else {
-      // Si ya hay un refresco en proceso, ponemos esta petición en "espera"
       return this.refreshTokenSubject.pipe(
         filter(token => token !== null),
         take(1),

@@ -1,5 +1,4 @@
 :host {
-  /* Variables heredadas (asegúrate de que estén disponibles globalmente o defínelas aquí) */
   --bg-gradient-start: #4D0069;
   --bg-gradient-end: #0E0019;
   --text-color: #ffffff;
@@ -10,18 +9,18 @@
 
 .content {
   display: flex;
-  height: calc(100vh - 70px); /* Restamos la altura del header */
-  overflow: hidden; /* Evita scrolls dobles */
+  height: calc(100vh - 70px);
+  overflow: hidden;
 }
 
 .principal {
-  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  flex: 1;
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   padding: 40px;
-  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  justify-content: center; /* Centra la tarjeta horizontalmente */
+  justify-content: center;
   align-items: flex-start;
 }
 
@@ -39,7 +38,6 @@
   padding-left: 15px;
 }
 
-/* --- TARJETA DE SUBIDA --- */
 .upload-card {
   display: flex;
   flex-direction: column;
@@ -75,7 +73,6 @@
   margin-top: 10px;
 }
 
-/* Imagen Previa */
 .preview-container {
   text-align: center;
   height: 100%;
@@ -99,7 +96,6 @@
   color: var(--brand-cyan);
 }
 
-/* --- BOTONES --- */
 .btn-primary {
   background-color: var(--brand-cyan);
   color: #0E0019;
@@ -145,7 +141,6 @@
     cursor: pointer;
 }
 
-/* --- LOADING SPINNER --- */
 .loading-state {
   display: flex;
   flex-direction: column;
@@ -168,7 +163,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* --- RESULTADOS --- */
 .results-card {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 16px;
@@ -198,7 +192,6 @@
     gap: 40px;
 }
 
-/* Inputs de resultado (Solo lectura) */
 .data-row {
     margin-bottom: 15px;
 }

@@ -20,15 +20,12 @@ export class MisRespuestasPage implements OnInit {
   constructor(private http: HttpService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
-    // Nos suscribimos al mismo canal de radio que el header
-    // Como el header ya está haciendo polling, esta lista se actualizará sola
     this.http.respuestasUsuario$.subscribe(lista => {
       this.respuestas = lista;
     });
 
     console.log(this.respuestas)
 
-    // Si entramos directamente a la página y el header aún no ha cargado los datos
     this.http.actualizarRespuestasUsuario();
 
     this.cargarInvitaciones();
@@ -45,7 +42,6 @@ export class MisRespuestasPage implements OnInit {
     });
   }
 
-  // Métodos para los botones
   aceptarInvitacion(id: number) {
     Swal.fire({
       title: '¿Seguro?',

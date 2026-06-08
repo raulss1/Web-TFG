@@ -26,7 +26,7 @@
   scrollbar-width: thin;
   scrollbar-color: var(--brand-cyan) transparent;
 }
-/* Estilos de la barra de scroll para navegadores webkit (Chrome/Edge/Safari) */
+
 .principal::-webkit-scrollbar { width: 8px; }
 .principal::-webkit-scrollbar-track { background: transparent; }
 .principal::-webkit-scrollbar-thumb { background: var(--brand-cyan); border-radius: 10px; }
@@ -38,17 +38,10 @@
   background: rgba(0, 0, 0, 0.2);
   border-radius: 16px;
   padding: 30px;
-  
-  /* CAMBIO 2: Limpieza total de flex y heights */
-  display: block; /* En lugar de flex */
-  
-  /* Aseguramos que haya un espacio al final por dentro del div negro */
+  display: block;
   padding-bottom: 60px; 
-  
-  /* Eliminamos height, min-height y flex: 1. No los necesitamos con display: block */
 }
 
-/* --- Cabecera --- */
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -91,7 +84,6 @@
   font-weight: 600;
 }
 
-/* --- Botón --- */
 .btn-primary {
   display: flex;
   align-items: center;
@@ -111,7 +103,6 @@
   transform: translateY(-2px);
 }
 
-/* --- Grid de Miembros --- */
 .section-title h3 {
   font-size: 20px;
   margin-bottom: 20px;
@@ -122,7 +113,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
-  /* CAMBIO: Quitamos el scroll interno para que crezca de forma natural */
   margin-bottom: 40px; 
 }
 
@@ -135,7 +125,6 @@
   align-items: center;
   gap: 15px;
   transition: transform 0.2s;
-  /* CAMBIO: Protegemos la tarjeta para que no se aplaste */
   min-height: 80px; 
   flex-shrink: 0; 
 }
@@ -178,10 +167,6 @@
   border: 1px dashed rgba(255, 255, 255, 0.2);
 }
 
-/* ========================================================= */
-/* --- ESTILOS NUEVOS PARA LA TARJETA DEL GRÁFICO (CHART)--- */
-/* ========================================================= */
-
 .analytics-card {
   margin-top: 20px;
   background-color: rgba(255, 255, 255, 0.02);
@@ -189,7 +174,7 @@
   border-radius: 16px;
   padding: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0; /* Evita que la tarjeta se aplaste */
+  flex-shrink: 0;
 }
 
 .card-header {
@@ -209,7 +194,7 @@
 }
 
 .chart-container {
-  min-height: 350px; /* Asegura que la gráfica siempre tenga espacio */
+  min-height: 350px;
   width: 100%;
 }
 
@@ -217,22 +202,20 @@
   cursor: pointer;
 }
 
-/* Fondo oscuro detrás del modal */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6); /* Oscurece el fondo */
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Asegura que esté por encima de todo */
-  backdrop-filter: blur(3px); /* Toque moderno: difumina el fondo */
+  z-index: 1000;
+  backdrop-filter: blur(3px);
 }
 
-/* La tarjeta blanca del modal */
 .modal-card {
   background-color: #ffffff;
   width: 90%;
@@ -243,7 +226,6 @@
   animation: fadeIn 0.3s ease;
 }
 
-/* Animación para que aparezca suavemente */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -291,13 +273,13 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 1rem;
-  box-sizing: border-box; /* Para que el padding no desborde el input */
+  box-sizing: border-box;
   transition: border-color 0.2s;
 }
 
 .custom-input:focus {
   outline: none;
-  border-color: #2596be; /* El color cyan de tu app */
+  border-color: #2596be;
   box-shadow: 0 0 0 3px rgba(37, 150, 190, 0.2);
 }
 
@@ -326,7 +308,7 @@
 .btn-submit {
   padding: 10px 16px;
   border: none;
-  background-color: #2596be; /* Color principal */
+  background-color: #2596be;
   color: white;
   border-radius: 6px;
   cursor: pointer;

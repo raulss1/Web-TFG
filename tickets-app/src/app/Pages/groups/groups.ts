@@ -17,7 +17,6 @@ import { FormsModule } from '@angular/forms';
 })
 export class GroupsPage implements OnInit {
   
-  // 1. Dividimos los arrays
   gruposSupervisados: any[] = [];
   gruposUnidos: any[] = [];
   isLoading: boolean = true;
@@ -49,7 +48,6 @@ export class GroupsPage implements OnInit {
     
     this.http.get_user_groups().subscribe({
       next: (res: any) => {
-        // 2. Asignamos los datos a sus respectivas listas basándonos en la respuesta de Django
         this.gruposSupervisados = res.supervised || [];
         this.gruposUnidos = res.joined || [];
         
@@ -84,7 +82,7 @@ export class GroupsPage implements OnInit {
             icon: 'success',
           });
           this.cargarGrupos(); 
-          this.cerrarModalGrupo(); // Cerramos el modal al terminar
+          this.cerrarModalGrupo();
           this.cdr.detectChanges();
         },
         error: (err) => {
@@ -94,7 +92,7 @@ export class GroupsPage implements OnInit {
             icon: 'error',
           });
           console.error(err);
-          this.cerrarModalGrupo(); // Cerramos el modal también si hay error
+          this.cerrarModalGrupo();
           this.cdr.detectChanges();
         }
       });
@@ -108,19 +106,17 @@ export class GroupsPage implements OnInit {
       text: "Se eliminará el grupo permanentemente y todos sus miembros perderán el acceso. Esta acción no se puede deshacer.",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',   // Rojo para la acción de borrar
-      cancelButtonColor: '#6c757d', // Gris para cancelar
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#6c757d',
       confirmButtonText: 'Sí, eliminar grupo',
       cancelButtonText: 'Cancelar',
       allowOutsideClick: false
     }).then((result) => {
       
-      // Si el usuario confirma que quiere borrarlo
       if (result.isConfirmed) {
         
         this.http.delete_group(uuid).subscribe({
           next: (res) => {
-            // Mensaje de éxito
             Swal.fire(
               '¡Eliminado!',
               'El grupo ha sido eliminado correctamente.',
@@ -131,7 +127,6 @@ export class GroupsPage implements OnInit {
             this.cdr.detectChanges();
           },
           error: (err) => {
-            // Mensaje de error por si falla la base de datos o la conexión
             Swal.fire(
               'Error',
               'Hubo un problema al intentar eliminar el grupo.',

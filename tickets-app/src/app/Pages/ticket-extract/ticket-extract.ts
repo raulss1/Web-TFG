@@ -23,13 +23,11 @@ export class TicketExtractPage {
 
   constructor(private http: HttpService, private cdr: ChangeDetectorRef) {}
 
-  // 1. Maneja la selección del archivo
   onFileSelected(event: any) {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
-      
-      // Creamos un lector para mostrar la previsualización
+
       const reader = new FileReader();
       reader.onload = () => {
         this.imagePreview = reader.result;
@@ -82,16 +80,14 @@ export class TicketExtractPage {
 
     const ahora = new Date();
 
-    // 2. Extraemos cada pieza y le ponemos un '0' delante si hace falta
     const dia = String(ahora.getDate()).padStart(2, '0');
-    const mes = String(ahora.getMonth() + 1).padStart(2, '0'); // ¡Ojo! Los meses en JS empiezan en 0
+    const mes = String(ahora.getMonth() + 1).padStart(2, '0');
     const anio = ahora.getFullYear();
 
     const horas = String(ahora.getHours()).padStart(2, '0');
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
 
-    // 3. Montamos el nombre final con guiones y barras bajas
     const fechaFormateada = `${dia}-${mes}-${anio}_${horas}-${minutos}-${segundos}`;
 
     const worksheet = XLSX.utils.json_to_sheet([this.ticketResult]);

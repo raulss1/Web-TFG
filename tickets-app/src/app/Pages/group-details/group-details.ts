@@ -39,15 +39,15 @@ export class GroupDetailsPage implements OnInit {
       },
       y: { 
         ticks: { color: '#ffffff' },
-        grid: { display: false } // Ocultamos las rayas horizontales para que quede más limpio
+        grid: { display: false }
       }
     },
     plugins: {
-      legend: { display: false }, // Ocultamos la leyenda porque solo hay un color
+      legend: { display: false },
       tooltip: {
         callbacks: {
           label: (context: any) => {
-            return context.parsed.x + ' €'; // Añade el símbolo del euro al pasar el ratón
+            return context.parsed.x + ' €';
           }
         }
       }
@@ -66,7 +66,6 @@ export class GroupDetailsPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Leemos el ID que viene en la URL
     this.uuid = this.route.snapshot.paramMap.get('group_uuid')!;
 
     this.http.getUserInfo().subscribe({
@@ -84,7 +83,6 @@ export class GroupDetailsPage implements OnInit {
   cargarDetallesGrupo() {
     this.isLoading = true;
     
-    // Llama al nuevo endpoint de Django que acabamos de crear
     this.http.get_group_details(this.uuid).subscribe({
       next: (res: any) => {
         this.grupo = res;
@@ -118,7 +116,7 @@ export class GroupDetailsPage implements OnInit {
             title: '¡Éxito!',
             text: '¡Invitación enviada con éxito!',
           });
-          this.cerrarModalInvitacion(); // Cerramos el modal
+          this.cerrarModalInvitacion();
         },
         error: (err) => {
           const mensajeError = err.error?.error || "Error al invitar al usuario. Comprueba tu conexión.";
@@ -128,7 +126,6 @@ export class GroupDetailsPage implements OnInit {
             text: mensajeError,
           });
           console.error(err);
-          // Puedes decidir si cerrar el modal al haber error o dejarlo abierto para que corrija el email
           this.cerrarModalInvitacion(); 
         }
       });
@@ -143,28 +140,25 @@ export class GroupDetailsPage implements OnInit {
         const newData: number[] = [];
 
         res.forEach((empleado: any) => {
-          // Si el usuario tiene nombre puesto lo usamos, si no, usamos su username
           const nombreCompleto = empleado.user__first_name 
             ? `${empleado.user__first_name} ${empleado.user__last_name}` 
             : empleado.user__username;
           
           newLabels.push(nombreCompleto);
           
-          // Si total_gastado es null, lo convertimos a 0 para que la gráfica no falle
           newData.push(empleado.total_gastado || 0); 
         });
 
         this.employeesBarChartLabels = newLabels;
         
-        // Actualizamos los datos inyectando los colores de tu diseño
         this.employeesBarChartData = [
           { 
             data: newData, 
             label: 'Gasto Total (€)', 
-            backgroundColor: 'rgba(0, 242, 255, 0.6)', // Cian semi-transparente
+            backgroundColor: 'rgba(0, 242, 255, 0.6)',
             borderColor: '#00f2ff', 
             borderWidth: 1,
-            borderRadius: 4 // Bordes ligeramente redondeados (toque muy Pro)
+            borderRadius: 4
           }
         ];
 

@@ -5,8 +5,6 @@ import { Ticket, UserData } from '../../Models/interfaces';
 import Cookies from 'js-cookie';
 import { catchError, map } from 'rxjs/operators';
 
-// Definimos una interfaz auxiliar para la respuesta del Login de dj-rest-auth
-// Normalmente devuelve: { key: '...', user: { ... } } o tokens + user
 interface LoginResponse {
   user: UserData;
   access?: string;
@@ -20,7 +18,6 @@ export class HttpService {
   
   private api_provider = "http://localhost:8000/api/";
 
-  // Inicializamos el estado leyendo del localStorage
   private currentUserSubject = new BehaviorSubject<UserData | null>(this.getUserFromStorage());
   public currentUser$ = this.currentUserSubject.asObservable();
   
@@ -175,12 +172,11 @@ export class HttpService {
   }
 
   verify_session(): Observable<boolean> {
-    // dj-rest-auth usa este endpoint por defecto para devolver los datos del usuario logueado
     const api_url = `${this.api_provider}authentication/user/`; 
 
     return this.http.get(api_url, { withCredentials: true }).pipe(
-      map(() => true), // Si Django responde 200 OK, devolvemos true (está logueado)
-      catchError(() => of(false)) // Si Django responde error (ej. 401), devolvemos false
+      map(() => true),
+      catchError(() => of(false))
     );
   }
 
@@ -248,7 +244,6 @@ export class HttpService {
   actualizarConteoBuzon() {
     this.count_supervisor_request().subscribe({
       next: (res: any) => {
-        // Emitimos el nuevo número por el canal de radio
         this.notificacionesBuzon.next(res.count); 
       },
       error: (err) => {
@@ -279,7 +274,6 @@ export class HttpService {
   actualizarRespuestasUsuario() {
     this.getMyRoleRequests().subscribe({
       next: (res: any[]) => {
-        // Emitimos la lista completa
         this.respuestasUsuario.next(res);
       },
       error: (err) => {
@@ -363,7 +357,7 @@ export class HttpService {
     return this.http.get(api_url, { withCredentials:true });
   }
 
-  get_user_groups(): Observable<any>{ //Devuelve todos los grupos, tanto los que supervisa como los que está unido
+  get_user_groups(): Observable<any>{
     const api_url = `${this.api_provider}getUserGroups/`;
 
     return this.http.get(api_url, { withCredentials:true });
@@ -387,7 +381,6 @@ export class HttpService {
       );
   }
 
-  // saber el valor actual del usuario sin suscribirse
   public get currentUserValue(): UserData | null {
     return this.currentUserSubject.value;
   }

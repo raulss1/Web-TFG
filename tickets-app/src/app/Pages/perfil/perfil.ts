@@ -42,7 +42,6 @@ export class PerfilPage implements OnInit {
   }
 
   onPhotoSelected(event: any) {
-    // 1. Extraemos el archivo real (no el texto del nombre)
     const file: File = event.target.files[0];
 
     if (file) {
@@ -96,7 +95,6 @@ export class PerfilPage implements OnInit {
       next: (res) => {
         console.log("Cierre de sesión completado")
         this.authService.signOut().catch(() => {
-          // Si no hay sesión de Google activa, fallará pero no importa
         }).finally(() => {
           this.route.navigate(['/login']);
         });

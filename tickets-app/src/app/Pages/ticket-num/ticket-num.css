@@ -1,5 +1,4 @@
 :host {
-  /* Variables heredadas (asegúrate de que estén disponibles globalmente o defínelas aquí) */
   --bg-gradient-start: #4D0069;
   --bg-gradient-end: #0E0019;
   --text-color: #ffffff;
@@ -10,18 +9,18 @@
 
 .content {
   display: flex;
-  height: calc(100vh - 70px); /* Restamos la altura del header */
-  overflow: hidden; /* Evita scrolls dobles */
+  height: calc(100vh - 70px);
+  overflow: hidden;
 }
 
 .principal {
-  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  flex: 1;
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   padding: 40px;
-  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  justify-content: center; /* Centra la tarjeta horizontalmente */
+  justify-content: center;
   align-items: flex-start;
 }
 
@@ -39,7 +38,6 @@
   padding-left: 15px;
 }
 
-/* --- TARJETA DE SUBIDA --- */
 .upload-card {
   display: flex;
   flex-direction: column;
@@ -75,7 +73,6 @@
   margin-top: 10px;
 }
 
-/* Imagen Previa */
 .preview-container {
   text-align: center;
   height: 100%;
@@ -99,7 +96,6 @@
   color: var(--brand-cyan);
 }
 
-/* --- BOTONES --- */
 .btn-primary {
   background-color: var(--brand-cyan);
   color: #0E0019;
@@ -136,7 +132,6 @@
     cursor: pointer;
 }
 
-/* --- LOADING SPINNER --- */
 .loading-state {
   display: flex;
   flex-direction: column;
@@ -159,7 +154,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* --- RESULTADOS --- */
 .results-card {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 16px;
@@ -182,7 +176,6 @@
     gap: 40px;
 }
 
-/* Inputs de resultado (Solo lectura) */
 .data-row {
     margin-bottom: 15px;
 }
@@ -228,8 +221,8 @@
 }
 
 .btn-delete {
-    display: inline-flex;     /* Coloca el contenido en fila */
-    align-items: center;      /* Los centra verticalmente para que no queden cojos */
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
     background: transparent;
     color: #ff0000;
@@ -245,8 +238,8 @@
 }
 
 .btn-third {
-    display: inline-flex;     /* Coloca el contenido en fila */
-    align-items: center;      /* Los centra verticalmente para que no queden cojos */
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
     background: transparent;
     border: 1px solid var(--brand-green);
@@ -269,7 +262,6 @@
   gap: 10px;
 }
 
-/* Indicador visual de que la imagen original se puede ampliar */
 .zoomable-image {
     cursor: zoom-in;
     border-radius: 8px;
@@ -280,7 +272,6 @@
     transform: scale(1.02);
 }
 
-/* El fondo oscuro del modal */
 .zoom-overlay {
     position: fixed;
     top: 0;
@@ -288,30 +279,27 @@
     width: 100vw;
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.85);
-    z-index: 1000; /* Asegura que tape el menú lateral y la cabecera */
+    z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(4px); /* Toque moderno: difumina el fondo */
+    backdrop-filter: blur(4px);
 }
 
-/* Contenedor de la imagen ampliada */
 .zoom-content {
     position: relative;
     max-width: 95vw;
     max-height: 95vh;
 }
 
-/* La imagen ampliada en sí */
 .zoom-content img {
     max-width: 100%;
-    max-height: 90vh; /* Nunca será más alta que la pantalla */
+    max-height: 90vh;
     border-radius: 8px;
     object-fit: contain;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* Botón flotante para cerrar */
 .close-zoom-btn {
     position: absolute;
     top: -15px;

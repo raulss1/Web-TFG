@@ -8,7 +8,6 @@
   --brand-green: #19ff34;
 }
 
-/* --- ESTRUCTURA PRINCIPAL (Igual que TicketExtract) --- */
 .content {
   display: flex;
   height: calc(100vh - 70px);
@@ -22,13 +21,13 @@
   overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  justify-content: center; /* Centrado horizontal */
+  justify-content: center;
   align-items: flex-start;
 }
 
 .history-container {
   width: 100%;
-  max-width: 1200px; /* Un poco más ancho para que quepan las tarjetas */
+  max-width: 1200px;
 }
 
 .page-title {
@@ -40,16 +39,13 @@
   padding-left: 15px;
 }
 
-/* --- GRID SYSTEM --- */
 .cards-grid {
     display: grid;
-    /* Crea columnas automáticas de mínimo 280px */
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 25px;
     padding-bottom: 40px;
 }
 
-/* --- TARJETA --- */
 .ticket-card {
     background: var(--card-bg);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -67,7 +63,6 @@
     background: var(--card-hover-bg);
 }
 
-/* Imagen de la tarjeta */
 .card-image {
     height: 160px;
     width: 100%;
@@ -87,7 +82,6 @@
     opacity: 1;
 }
 
-/* Badge de fecha */
 .date-badge {
     position: absolute;
     top: 10px;
@@ -102,7 +96,6 @@
     backdrop-filter: blur(4px);
 }
 
-/* Contenido de la tarjeta */
 .card-content {
     padding: 20px;
     flex-grow: 1;
@@ -146,9 +139,8 @@
     font-weight: bold;
 }
 
-/* Botón dentro de la tarjeta */
 .btn-card-action {
-    margin-top: auto; /* Empuja el botón al fondo */
+    margin-top: auto;
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: white;
@@ -170,7 +162,6 @@
     font-weight: bold;
 }
 
-/* --- LOADING & EMPTY STATES --- */
 .loading-state, .empty-state {
     display: flex;
     flex-direction: column;
@@ -261,7 +252,6 @@
   font-size: 0.9rem;
 }
 
-/* Ajustes para el formulario dentro del SweetAlert */
 .swal2-input {
   margin: 10px auto !important;
   width: 90% !important;

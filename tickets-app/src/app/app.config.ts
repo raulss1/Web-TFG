@@ -6,14 +6,12 @@ import { routes } from './app.routes';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { JwtInterceptor } from './Services/jwt/jwt-interceptor';
 
-// Solo importamos la configuración y el proveedor, NADA de SocialLoginModule
 import { SocialAuthServiceConfig, GoogleLoginProvider } from '@abacritt/angularx-social-login';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     
-    // Configuramos el cliente HTTP con tus cookies CSRF
     provideHttpClient(
       withXsrfConfiguration({
         cookieName: 'csrftoken',
@@ -22,21 +20,18 @@ export const appConfig: ApplicationConfig = {
       withInterceptorsFromDi()
     ), 
 
-    // Interceptor para los tokens de Django
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,
       multi: true
     },
     
-    // Proveemos la librería de gráficas
     provideCharts(withDefaultRegisterables()),
 
-    // Configuración limpia y directa para Google Login
     {
       provide: 'SocialAuthServiceConfig',
       useValue: {
-        autoLogin: false, // Falso para que no intente loguear automáticamente
+        autoLogin: false,
         providers: [
           {
             id: GoogleLoginProvider.PROVIDER_ID,

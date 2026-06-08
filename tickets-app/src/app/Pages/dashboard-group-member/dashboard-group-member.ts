@@ -43,7 +43,6 @@ export class DashboardGroupMemberPage implements OnInit {
     }
   ];
 
-  // ¡Te faltaba esta variable!
   public barChartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
@@ -69,16 +68,15 @@ export class DashboardGroupMemberPage implements OnInit {
   
 
  public radarChartLabels: string[] = [];
-  public radarChartType: ChartType = 'bar'; // Correctly set to bar
+  public radarChartType: ChartType = 'bar';
   public radarChartData: any[] = [
     { data: [], label: 'Cargando...', backgroundColor: 'rgba(0, 242, 255, 0.2)' }
   ];
 
-  // NEW: Options specific for the horizontal bar chart
   public companyBarChartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
-    indexAxis: 'y', // Makes it horizontal
+    indexAxis: 'y',
     scales: {
       x: { 
         beginAtZero: true,
@@ -91,7 +89,7 @@ export class DashboardGroupMemberPage implements OnInit {
       }
     },
     plugins: {
-      legend: { display: false }, // Hide legend if it's just one dataset
+      legend: { display: false },
       tooltip: {
         callbacks: {
           label: (context: any) => {
@@ -122,7 +120,6 @@ export class DashboardGroupMemberPage implements OnInit {
         newData[monthIndex] = item.total_spent;
       });
 
-      // <-- ACTUALIZA ESTA PARTE TAMBIÉN -->
       this.barChartData = [
         { 
           data: newData, 
@@ -171,9 +168,9 @@ export class DashboardGroupMemberPage implements OnInit {
           { 
             data: newData, 
             label: 'Gastos por Compañía (€)', 
-            backgroundColor: 'rgba(0, 242, 255, 0.2)', // Fondo semitransparente
-            borderColor: '#00f2ff',                    // Borde de color sólido
-            pointBackgroundColor: '#00f2ff',           // Puntos de los vértices
+            backgroundColor: 'rgba(0, 242, 255, 0.2)',
+            borderColor: '#00f2ff',
+            pointBackgroundColor: '#00f2ff',
             pointBorderColor: '#fff',
             pointHoverBackgroundColor: '#fff',
             pointHoverBorderColor: '#00f2ff'

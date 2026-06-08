@@ -16,7 +16,6 @@ import { ChartType } from 'chart.js';
 })
 export class DashboardPage implements OnInit {
 
-  // ─── Año seleccionado ────────────────────────────────────────────────────────
   public currentYear: number = new Date().getFullYear();
   public selectedYearBartChart: number = this.currentYear;
   public selectedYearRadarChart: number = this.currentYear;
@@ -27,19 +26,15 @@ export class DashboardPage implements OnInit {
     this.currentYear
   ];
 
-  // ─── KPIs ────────────────────────────────────────────────────────────────────
   public totalSpentYear: number = 0;
   public totalSpentMonth: number = 0;
   public totalTickets: number = 0;
   public totalCompanies: number = 0;
 
-  // ─── Últimos tickets ─────────────────────────────────────────────────────────
   public recentTickets: any[] = [];
 
-  // ─── Top empresas (barras horizontales) ──────────────────────────────────────
   public topCompanies: { company_name: string; total_spent: number; percentage: number }[] = [];
 
-  // ─── Gráfico de línea mensual ────────────────────────────────────────────────
   public barChartData: any[] = [
     {
       data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -74,11 +69,9 @@ export class DashboardPage implements OnInit {
   public barChartType: ChartType = 'line';
   public barChartLegend: boolean = true;
 
-  // ─── Mini-gráfico de actividad (datos normalizados 0-100 para alturas CSS) ───
   public miniChartHeights: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   public currentMonthIndex: number = new Date().getMonth();
 
-  // ─── Gráfico radar ───────────────────────────────────────────────────────────
   public radarChartLabels: string[] = [];
   public radarChartType: ChartType = 'radar';
   public radarChartData: any[] = [
@@ -109,7 +102,6 @@ export class DashboardPage implements OnInit {
     this.get_recent_tickets();
   }
 
-  // ─── Gastos por mes ──────────────────────────────────────────────────────────
   get_expenses_per_month() {
     this.http.get_expenses_per_month(this.selectedYearBartChart).subscribe({
       next: (res: any) => {
@@ -120,7 +112,6 @@ export class DashboardPage implements OnInit {
           newData[monthIndex] = item.total_spent;
         });
 
-        // Gráfico de línea
         this.barChartData = [{
           data: newData,
           label: 'Gastos Mensuales (€)',
@@ -134,19 +125,16 @@ export class DashboardPage implements OnInit {
           tension: 0.4
         }];
 
-        // KPI: gasto total del año seleccionado
         this.totalSpentYear = parseFloat(
           newData.reduce((sum, v) => sum + v, 0).toFixed(2)
         );
 
-        // KPI: gasto del mes actual (solo si el año seleccionado es el actual)
         if (this.selectedYearBartChart === this.currentYear) {
           this.totalSpentMonth = parseFloat(
             (newData[this.currentMonthIndex] ?? 0).toFixed(2)
           );
         }
 
-        // Mini-gráfico: normaliza alturas a 5-100%
         const maxVal = Math.max(...newData, 1);
         this.miniChartHeights = newData.map(v =>
           v === 0 ? 5 : Math.round((v / maxVal) * 100)
@@ -158,11 +146,9 @@ export class DashboardPage implements OnInit {
     });
   }
 
-  // ─── Gastos por empresa ──────────────────────────────────────────────────────
   get_expenses_per_company() {
     this.http.get_expenses_per_company(this.selectedYearRadarChart).subscribe({
       next: (res: any) => {
-        // Radar chart (lo mantienes igual)
         this.radarChartLabels = res.map((i: any) => i.company_name);
         this.radarChartData = [{
           data: res.map((i: any) => i.total_spent),
@@ -175,7 +161,6 @@ export class DashboardPage implements OnInit {
           pointHoverBorderColor: '#00f2ff'
         }];
 
-        // Top empresas para las barras horizontales
         const sorted = [...res].sort((a: any, b: any) => b.total_spent - a.total_spent);
         const maxSpent = sorted[0]?.total_spent ?? 1;
         this.topCompanies = sorted.slice(0, 5).map((item: any) => ({
@@ -184,7 +169,6 @@ export class DashboardPage implements OnInit {
           percentage: Math.round((item.total_spent / maxSpent) * 100)
         }));
 
-        // KPI: empresas distintas
         this.totalCompanies = res.length;
 
         this.cdr.detectChanges();
@@ -193,11 +177,9 @@ export class DashboardPage implements OnInit {
     });
   }
 
-  // ─── Últimos tickets ─────────────────────────────────────────────────────────
   get_recent_tickets() {
     this.http.getAllUserTickets().subscribe({
       next: (res: any) => {
-        // Espera un array; coge los 4 más recientes
         const tickets = Array.isArray(res) ? res : (res.results ?? []);
 
         this.recentTickets = tickets.slice(0, 4).map((t: any) => ({
@@ -205,7 +187,6 @@ export class DashboardPage implements OnInit {
           relativeDate: this.getRelativeDate(t.date)
         }));
 
-        // KPI: total de tickets
         this.totalTickets = tickets.length;
 
         this.cdr.detectChanges();
@@ -214,7 +195,6 @@ export class DashboardPage implements OnInit {
     });
   }
 
-  // ─── Helpers ─────────────────────────────────────────────────────────────────
   getRelativeDate(dateStr: string): string {
     if (!dateStr) return '';
     const diff = Math.floor(

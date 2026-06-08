@@ -41,8 +41,6 @@ export class RegisterPage {
 
     this.isLoading = true;
 
-    // Envolvemos la suscripción entera en zone.run() para garantizar
-    // que Angular detecte todos los cambios desde el primer momento
     this.zone.run(() => {
       this.http.register(
         this.username,

@@ -9,8 +9,6 @@
   --card-border: rgba(255, 255, 255, 0.1);
 }
 
-/* ── Layout base ─────────────────────────────────────────────────────────── */
-
 .content {
   display: flex;
   height: calc(100vh - 70px);
@@ -27,8 +25,6 @@
   flex-direction: column;
   gap: 24px;
 }
-
-/* ── KPIs ────────────────────────────────────────────────────────────────── */
 
 .kpi-grid {
   display: grid;
@@ -73,8 +69,6 @@
 .kpi-sub.down  { color: #ff6b6b; }
 .kpi-sub.neutral { color: rgba(255, 255, 255, 0.35); }
 
-/* ── Tarjetas de gráfico ─────────────────────────────────────────────────── */
-
 .chart-wrapper {
   background: var(--card-bg);
   backdrop-filter: blur(10px);
@@ -108,15 +102,11 @@
   width: 100%;
 }
 
-/* ── Grid de dos columnas ────────────────────────────────────────────────── */
-
 .two-col-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
-
-/* ── Barras horizontales (top empresas) ──────────────────────────────────── */
 
 .bar-list {
   display: flex;
@@ -162,8 +152,6 @@
   text-align: right;
   flex-shrink: 0;
 }
-
-/* ── Últimos tickets ─────────────────────────────────────────────────────── */
 
 .activity-list {
   display: flex;
@@ -216,10 +204,6 @@
   flex-shrink: 0;
 }
 
-/* ── Mini-gráfico de actividad ───────────────────────────────────────────── */
-
-/* La tarjeta que contiene el mini-gráfico no necesita altura fija,
-   que crezca con su contenido igual que la de "Últimos tickets" */
 .mini-chart-wrapper {
   display: flex;
   flex-direction: column;
@@ -230,7 +214,7 @@
   display: flex;
   align-items: flex-end;
   gap: 5px;
-  height: 160px;   /* antes 80px, ahora ocupa más */
+  height: 160px;
   padding: 0 4px;
   flex: 1;
 }
@@ -266,8 +250,6 @@
   font-weight: 600;
 }
 
-/* ── Selector de año ─────────────────────────────────────────────────────── */
-
 .year-selector select {
   background: var(--input-bg);
   color: var(--text-color);
@@ -292,16 +274,12 @@
   color: white;
 }
 
-/* ── Estado vacío ────────────────────────────────────────────────────────── */
-
 .empty-msg {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.35);
   text-align: center;
   padding: 20px 0;
 }
-
-/* ── Responsive ──────────────────────────────────────────────────────────── */
 
 @media (max-width: 1100px) {
   .kpi-grid {

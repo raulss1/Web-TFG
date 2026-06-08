@@ -10,7 +10,6 @@
   --card-hover-bg: rgba(255, 255, 255, 0.08);
 }
 
-/* --- Contenedor Principal de la Vista --- */
 .user-responses-container {
   background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
   color: var(--text-color);
@@ -20,7 +19,6 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* --- Cabecera --- */
 .header {
   margin-bottom: 40px;
 }
@@ -38,7 +36,6 @@
   font-size: 15px;
 }
 
-/* --- Layout Principal --- */
 .main-layout {
   display: flex;
   min-height: 100vh;
@@ -49,19 +46,19 @@
 
 .content {
   display: flex;
-  height: calc(100vh - 70px); /* Restamos la altura del header */
-  overflow: hidden; /* Evita scrolls dobles */
+  height: calc(100vh - 70px);
+  overflow: hidden;
 }
 
 .principal {
-  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  flex: 1;
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   padding: 40px;
-  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  flex-direction: column; /* <--- Esto hace que se apilen hacia abajo */
-  align-items: center;    /* Centra las tarjetas horizontalmente */
+  flex-direction: column;
+  align-items: center;
   gap: 40px;
 }
 
@@ -71,7 +68,6 @@
   overflow-y: auto;
 }
 
-/* --- Cabecera --- */
 .page-header {
   margin-bottom: 40px;
 }
@@ -89,7 +85,6 @@
   font-size: 15px;
 }
 
-/* --- Estado Vacío --- */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -110,15 +105,13 @@
   filter: grayscale(100%);
 }
 
-/* --- Contenedor de Tarjetas --- */
 .respuestas-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 800px; /* Para que no se estiren demasiado en pantallas gigantes */
+  max-width: 800px;
 }
 
-/* --- Tarjeta de Solicitud --- */
 .request-card {
   display: flex;
   background: var(--card-bg);
@@ -135,7 +128,6 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Barra lateral de color según estado */
 .card-status-bar {
   width: 6px;
   flex-shrink: 0;
@@ -145,7 +137,6 @@
 .request-card.accepted .card-status-bar { background-color: var(--brand-green); }
 .request-card.rejected .card-status-bar { background-color: var(--brand-red); }
 
-/* Contenido de la tarjeta */
 .card-content {
   padding: 20px 25px;
   flex: 1;
@@ -166,7 +157,6 @@
   font-weight: 600;
 }
 
-/* --- Etiquetas (Badges) --- */
 .status-label {
   padding: 6px 14px;
   border-radius: 20px;
@@ -194,7 +184,6 @@
   border: 1px solid rgba(255, 51, 102, 0.3);
 }
 
-/* --- Detalles y Feedback --- */
 .request-details p {
   margin: 0 0 10px 0;
   font-size: 14px;
@@ -229,7 +218,6 @@
   line-height: 1.5;
 }
 
-/* Título para separar secciones */
 .section-divider {
   font-size: 1.2rem;
   color: var(--brand-cyan, #00f2ff);
@@ -239,14 +227,12 @@
   font-weight: 400;
 }
 
-/* Contenedor de los botones en la tarjeta */
 .action-buttons {
   display: flex;
   gap: 10px;
   margin-top: 15px;
 }
 
-/* Botones */
 .btn-accept, .btn-reject {
   padding: 8px 16px;
   border-radius: 6px;

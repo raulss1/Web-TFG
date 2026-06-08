@@ -62,16 +62,15 @@ export class HistoryPage implements OnInit {
 
       const ahora = new Date();
 
-      // 2. Extraemos cada pieza y le ponemos un '0' delante si hace falta
       const dia = String(ahora.getDate()).padStart(2, '0');
-      const mes = String(ahora.getMonth() + 1).padStart(2, '0'); // ¡Ojo! Los meses en JS empiezan en 0
+      const mes = String(ahora.getMonth() + 1).padStart(2, '0');
       const anio = ahora.getFullYear();
 
       const horas = String(ahora.getHours()).padStart(2, '0');
       const minutos = String(ahora.getMinutes()).padStart(2, '0');
       const segundos = String(ahora.getSeconds()).padStart(2, '0');
 
-      // 3. Montamos el nombre final con guiones y barras bajas
+
       const fechaFormateada = `${dia}-${mes}-${anio}_${horas}-${minutos}-${segundos}`;
   
       const worksheet = XLSX.utils.json_to_sheet(this.tickets);
@@ -85,14 +84,12 @@ export class HistoryPage implements OnInit {
     this.filtrosAplicados = filtros;
     let resultados = [...this.tickets];
 
-    // Filtro por Empresa (Nombre)
     if (filtros.company) {
       resultados = resultados.filter(t => 
         t.company_name?.toLowerCase().includes(filtros.company.toLowerCase())
       );
     }
 
-    // Filtro por Rango de Total
     if (filtros.minTotal) {
       resultados = resultados.filter(t => t.total! >= Number(filtros.minTotal));
     }
@@ -100,8 +97,6 @@ export class HistoryPage implements OnInit {
       resultados = resultados.filter(t => t.total! <= Number(filtros.maxTotal));
     }
 
-    // Filtro por Rango de Fechas
-    // Nota: Asumimos que t.date viene en formato 'YYYY-MM-DD' o similar comparable
     if (filtros.minDate) {
       resultados = resultados.filter(t => t.date! >= filtros.minDate);
     }

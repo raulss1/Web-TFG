@@ -1,5 +1,4 @@
 :host {
-    /* Mismos colores corporativos */
     --bg-gradient-start: #4D0069;
     --bg-gradient-end: #0E0019;
     --text-color: #ffffff;
@@ -24,7 +23,6 @@
     justify-content: center;
 }
 
-/* --- Container & Card --- */
 .profile-container {
     width: 100%;
     max-width: 700px;
@@ -40,7 +38,6 @@
     box-shadow: 0 15px 35px rgba(0,0,0,0.3);
 }
 
-/* --- Header del Perfil (Avatar) --- */
 .profile-header {
     display: flex;
     flex-direction: column;
@@ -104,7 +101,6 @@
     border-radius: 12px;
 }
 
-/* --- Formulario --- */
 .profile-form {
     display: flex;
     flex-direction: column;
@@ -173,7 +169,6 @@
     margin-left: 5px;
 }
 
-/* --- Botones --- */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -218,7 +213,6 @@
     box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
 }
 
-/* --- Loading --- */
 .loading-state {
     display: flex;
     flex-direction: column;
@@ -242,7 +236,6 @@
     to { transform: rotate(360deg); }
 }
 
-/* Responsive para móviles */
 @media (max-width: 600px) {
     .form-row {
         flex-direction: column;
@@ -254,7 +247,7 @@
     }
     
     .form-actions {
-        flex-direction: column-reverse; /* Guardar arriba, cancelar abajo */
+        flex-direction: column-reverse;
     }
     
     .btn-cancel, .btn-save {
@@ -267,17 +260,15 @@
 .profile-divider {
     border: 0;
     height: 1px;
-    background: #e2e8f0; /* Un gris muy claro */
+    background: #e2e8f0;
     margin: 30px 0 20px 0;
 }
 
-/* Contenedor del botón para alinearlo a la derecha (o centrado) */
 .logout-section {
     display: flex;
-    justify-content: flex-end; /* Cambia a 'center' si lo prefieres centrado */
+    justify-content: flex-end;
 }
 
-/* El botón de Cerrar Sesión */
 .btn-logout {
     display: flex;
     align-items: center;
@@ -303,7 +294,6 @@
     transition: transform 0.2s ease;
 }
 
-/* Pequeño efecto de movimiento en la flecha al pasar el ratón */
 .btn-logout:hover svg {
     transform: translateX(3px); 
 }

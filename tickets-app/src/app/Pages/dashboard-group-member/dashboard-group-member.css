@@ -1,5 +1,4 @@
 :host {
-  /* Variables heredadas (asegúrate de que estén disponibles globalmente o defínelas aquí) */
   --bg-gradient-start: #4D0069;
   --bg-gradient-end: #0E0019;
   --text-color: #ffffff;
@@ -9,52 +8,51 @@
 
 .content {
   display: flex;
-  height: calc(100vh - 70px); /* Restamos la altura del header */
-  overflow: hidden; /* Evita scrolls dobles */
+  height: calc(100vh - 70px);
+  overflow: hidden;
 }
 
 .principal {
-  flex: 1; /* Ocupa todo el espacio restante a la derecha del menú */
+  flex: 1;
   background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   padding: 40px;
-  overflow-y: auto; /* Permite scroll solo en el contenido si es muy largo */
+  overflow-y: auto;
   color: var(--text-color);
   display: flex;
-  flex-direction: column; /* <--- Esto hace que se apilen hacia abajo */
-  align-items: center;    /* Centra las tarjetas horizontalmente */
+  flex-direction: column;
+  align-items: center;
   gap: 40px;
 }
 
 .chart-wrapper {
-  background: rgba(255, 255, 255, 0.05); /* Fondo semitransparente como en tus inputs */
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 15px;
   padding: 30px;
   width: 100%;
-  max-width: 900px; /* Evita que sea gigante en pantallas grandes */
-  margin: 0 auto; /* Lo centra */
+  max-width: 900px;
+  margin: 0 auto;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 .chart-container {
   position: relative;
-  height: 400px; /* Altura fija obligatoria para Chart.js */
+  height: 400px;
   width: 100%;
 }
 
 .chart-header {
   display: flex;
-  justify-content: space-between; /* Separa los elementos a los extremos */
-  align-items: center;            /* Los centra verticalmente */
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
 }
 
 .chart-header h2 {
-  margin-bottom: 0; /* Quitamos el margin que tenías antes en el h2 suelto */
+  margin-bottom: 0;
 }
 
-/* Estilos cyberpunk para el desplegable */
 .year-selector select {
   background: var(--input-bg);
   color: var(--text-color);
@@ -74,7 +72,6 @@
   box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
 }
 
-/* Opciones dentro del desplegable (el fondo negro puro suele ser mejor porque los select nativos son rebeldes de estilizar) */
 .year-selector select option {
   background: #0E0019; 
   color: white;
@@ -83,12 +80,12 @@
 .profile-header-wrapper {
   width: 100%;
   max-width: 900px;
-  margin: 0 auto 30px auto; /* Centered, with space below */
+  margin: 0 auto 30px auto;
 }
 
 .profile-header {
-  background: rgba(0, 242, 255, 0.05); /* Very faint cyan background */
-  border-left: 4px solid var(--brand-cyan); /* Distinctive side border */
+  background: rgba(0, 242, 255, 0.05);
+  border-left: 4px solid var(--brand-cyan);
   border-radius: 8px;
   padding: 20px 30px;
 }
@@ -112,7 +109,7 @@
   font-size: 28px;
   font-weight: 700;
   margin: 0 0 5px 0;
-  color: var(--brand-cyan); /* Make the title stand out */
+  color: var(--brand-cyan);
 }
 
 .employee-info .subtitle {
@@ -121,16 +118,14 @@
   font-size: 16px;
 }
 
-/* Le decimos al contenedor de las gráficas que se expanda */
 .charts-container {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 30px; /* Separación entre gráficas */
-  align-items: center; /* Centramos las tarjetas individualmente */
+  gap: 30px;
+  align-items: center;
 }
 
-/* Nos aseguramos de que el wrapper ocupe lo máximo posible hasta los 900px */
 .charts-container .chart-wrapper {
   width: 100%;
   max-width: 900px; 

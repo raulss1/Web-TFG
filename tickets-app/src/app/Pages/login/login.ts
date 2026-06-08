@@ -17,7 +17,6 @@ export class LoginPage implements OnInit {
   username = '';
   password = '';
   
-  // Variable para controlar el mensaje de error en la vista
   errorMessage: string = '';
 
   constructor(private http: HttpService, private router: Router, private authService: SocialAuthService, private cdr: ChangeDetectorRef) {}
@@ -25,7 +24,7 @@ export class LoginPage implements OnInit {
   ngOnInit() {
     this.authService.authState.subscribe((user: SocialUser) => {
       if (user) {
-        this.errorMessage = ''; // Limpiamos errores previos
+        this.errorMessage = '';
         this.http.google_login(user.idToken!).subscribe({
           next: (res) => {
             console.log("¡Login en Django exitoso!", res);
@@ -40,7 +39,6 @@ export class LoginPage implements OnInit {
                 this.router.navigate(['']);
               } else {
                 console.error("Login fallido:", err);
-                // Asignamos el error en vez de usar alert()
                 this.errorMessage = 'Hubo un problema de conexión con Google o el servidor.';
               }
             });
@@ -51,7 +49,7 @@ export class LoginPage implements OnInit {
   }
 
   onLogin() {
-    this.errorMessage = ''; // Limpiamos el error al intentar de nuevo
+    this.errorMessage = '';
 
     this.http.login(this.username, this.password).subscribe({
       next: (res) => {
@@ -62,7 +60,6 @@ export class LoginPage implements OnInit {
         const backendMessage = (errorArray && errorArray.length > 0) ? errorArray[0] : "";
 
         if (err.status === 0) {
-          // Handle network/CORS issues first
           this.errorMessage = 'No hay conexión con el servidor. Revisa tu internet.';
         } 
         else if (typeof backendMessage === 'string') {
