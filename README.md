@@ -1,61 +1,55 @@
-# DataTicket
+# DataTicket - Frontend Web
 
-Plataforma web diseñada para la digitalización y gestión automatizada de tickets de gastos. Utiliza tecnologías modernas de frontend para facilitar la extracción de datos de comprobantes físicos, permitiendo un control financiero eficiente tanto a nivel individual como empresarial.
+Plataforma web avanzada diseñada para la digitalización, auditoría y gestión automatizada de tickets de gastos. Este repositorio contiene el cliente SPA (*Single Page Application*) que sirve de interfaz principal para los usuarios y supervisores, ofreciendo herramientas de control financiero, visualización analítica e importación/exportación de datos contables.
 
 ## Descripción General
 
-**DataTicket** es una solución integral para el manejo de facturas y tickets. El sistema permite a los usuarios centralizar sus gastos en un solo lugar, eliminando la necesidad de conservar papeles físicos y reduciendo el error humano en la contabilidad.
+**DataTicket Web** actúa como el centro operativo y de control de la plataforma. La interfaz ha sido diseñada priorizando la experiencia de usuario (UX) en la gestión de flujos administrativos complejos, permitiendo centralizar la contabilidad eliminando el soporte en papel físico.
 
-*   **¿Qué hace?**: Permite la carga de imágenes de tickets, visualiza la información extraída (empresa, CIF, importe total, base imponible, IGIC/IVA, fecha), gestiona un historial de transacciones y permite la administración de grupos de trabajo.
-*   **Entradas**:
-    *   Imágenes de tickets (JPG, PNG).
-    *   Datos de perfil de usuario.
-    *   Solicitudes de roles (Supervisor/Admin).
-*   **Salidas**:
-    *   Dashboard interactivo con gráficas de consumo.
-    *   Historial detallado de tickets procesados.
-    *   Reportes exportables en formato Excel (.xlsx).
-*   **Casos de uso**: 
-    *   Empleados que necesitan justificar gastos de empresa.
-    *   Administradores que supervisan los gastos de un equipo.
-    *   Usuarios particulares que desean llevar un registro de sus finanzas.
+- **Responsabilidades del Cliente:**
+  - **Carga e Intercepción:** Módulo de arrastre (*drag-and-drop*) para imágenes de comprobantes (JPG, PNG, WEBP).
+  - **Validación Asistida:** Formulario reactivo bidireccional que renderiza los datos extraídos por la IA (Empresa, CIF, Base Imponible, Impuestos, Total) para su verificación manual antes de la persistencia.
+  - **Panel de Control Analítico:** *Dashboard* dinámico basado en componentes gráficos para la segmentación geométrica y temporal del gasto de los equipos.
+- **Flujos de Entrada/Salida:**
+  - **Entradas:** Archivos multimedia de comprobantes de pago, formularios de creación de grupos y solicitudes de privilegios de rol.
+  - **Salidas:** Reportes consolidados exportables en formatos estructurados (.xlsx), gráficos interactivos interconectados e historial transaccional auditable.
+- **Casos de Uso Principales:**
+  - **Empleados:** Gestión ágil de gastos individuales pendientes de justificar.
+  - **Supervisores:** Administración de grupos de trabajo, monitorización de presupuestos del equipo y validación final de gastos delegados.
 
-## Requisitos para Instalación y Funcionamiento
+## Requisitos de Instalación
 
-Para ejecutar este proyecto de manera local o en producción, se deben cumplir los siguientes requisitos:
+Para asegurar un entorno de desarrollo o ejecución óptimo, se requieren las siguientes especificaciones:
 
-### Hardware
-*   **Memoria RAM**: Mínimo 4GB (8GB recomendados para un flujo de desarrollo fluido).
-*   **Procesador**: Dual-core o superior.
-
-### Software y Versiones Estables
-*   **Node.js**: v18.0.0 o superior (recomendado v20+).
-*   **Angular CLI**: v21.1.4 (según configuración del proyecto).
-*   **Navegador**: Chrome, Firefox, Safari o Edge en versiones actualizadas.
-*   **Gestor de paquetes**: npm (v11.8.0 o superior).
+- **Hardware:**
+  - **Memoria RAM:** Mínimo 4GB (8GB recomendados para compilación fluida).
+  - **Procesador:** Dual-core 2.0 GHz o superior.
+- **Software y Versiones Estables:**
+  - **Node.js:** v18.0.0 o superior (Recomendado v20+).
+  - **Angular CLI:** v21.1.4
+  - **Gestor de Paquetes:** npm (v11.8.0 o superior).
+  - **Navegadores Soportados:** Versiones modernas de Google Chrome, Mozilla Firefox, Safari y Microsoft Edge.
 
 ## Estructura del Repositorio
 
-La organización del código sigue el estándar de una aplicación Angular moderna, separando la lógica de negocio de la interfaz de usuario:
-
 ```text
 FrontendWeb/
-├── tickets-app/                 # Directorio principal de la aplicación
-│   ├── src/                     # Código fuente del proyecto
-│   │   ├── app/                 # Lógica de la aplicación
-│   │   │   ├── Components/      # Componentes reutilizables (Header, Menu)
-│   │   │   ├── Pages/           # Vistas principales (Login, Dashboard, History)
-│   │   │   ├── Services/        # Comunicación con la API e Interceptores JWT
-│   │   │   ├── Guards/          # Protecciones de rutas (AuthGuard)
-│   │   │   ├── Models/          # Definición de interfaces y tipos
-│   │   │   └── app.routes.ts    # Configuración de navegación
-│   │   ├── assets/              # Recursos estáticos (Imágenes, Iconos)
-│   │   ├── index.html           # Punto de entrada HTML
-│   │   └── main.ts              # Punto de entrada de la aplicación
-│   ├── angular.json             # Configuración del workspace de Angular
-│   ├── package.json             # Dependencias y scripts de ejecución
-│   └── tsconfig.json            # Configuración de TypeScript
-└── README.md                    # Documentación del proyecto (este archivo)
+├── tickets-app/                 # Directorio raíz del proyecto Angular
+│   ├── src/                     # Código fuente de la aplicación
+│   │   ├── app/                 # Lógica modular del sistema
+│   │   │   ├── Components/      # Componentes de UI reutilizables (Sidebar, Navbar, Modales)
+│   │   │   ├── Pages/           # Vistas principales de la SPA (Login, Dashboard, Historial)
+│   │   │   ├── Services/        # Capa de servicios (Conexión HTTP e Interceptores JWT)
+│   │   │   ├── Guards/          # Protectores de rutas por ciclo de autenticación y roles
+│   │   │   ├── Models/          # Interfaces TypeScript y tipado fuerte del dominio
+│   │   │   └── app.routes.ts    # Enrutamiento estático y carga perezosa (*lazy loading*)
+│   │   ├── assets/              # Recursos multimedia estáticos (Iconos, Logotipos)
+│   │   ├── index.html           # Punto de entrada HTML5
+│   │   └── main.ts              # Script de arranque y arranque de la aplicación
+│   ├── angular.json             # Configuración del espacio de trabajo de Angular
+│   ├── package.json             # Manifiesto de dependencias y scripts de automatización
+│   └── tsconfig.json            # Directrices del compilador TypeScript
+└── README.md                    # Documentación del proyecto
 ```
 
 ## Guía de Instalación y Despliegue (Deploy)
@@ -72,7 +66,9 @@ FrontendWeb/
     ```
 4.  Iniciar el servidor de desarrollo:
     ```bash
-    npm start o ng serve
+    npm start
+    # o alternativamente
+    ng serve
     ```
 5.  Acceder a la aplicación en `http://localhost:4200/`.
 
