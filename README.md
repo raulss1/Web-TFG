@@ -47,6 +47,10 @@ Plataforma web avanzada diseñada para la digitalización, auditoría y gestión
 
 **DataTicket Web** actúa como el centro operativo y de control de la plataforma. La interfaz ha sido diseñada priorizando la experiencia de usuario (UX) en la gestión de flujos administrativos complejos, permitiendo centralizar la contabilidad eliminando el soporte en papel físico.
 
+### Demostración del Ecosistema
+
+[![Ver demostración en YouTube](https://img.youtube.com/vi/plQ6flOj2bA/maxresdefault.jpg)](https://www.youtube.com/watch?v=plQ6flOj2bA)
+
 - **Responsabilidades del Cliente:**
   - **Carga e Intercepción:** Módulo de arrastre (*drag-and-drop*) para imágenes de comprobantes (JPG, PNG, WEBP).
   - **Validación Asistida:** Formulario reactivo bidireccional que renderiza los datos extraídos por la IA (Empresa, CIF, Base Imponible, Impuestos, Total) para su verificación manual antes de la persistencia.
