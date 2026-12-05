@@ -3,8 +3,7 @@
 <div align="center">
 
 [![ULPGC](https://img.shields.io/badge/ULPGC-TFG%202025--2026-004B97)](https://www.ulpgc.es/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
-[![Angular](https://img.shields.io/badge/Frontend-Angular%2018-DD0031?logo=angular)](https://angular.dev/)
+[![Angular](https://img.shields.io/badge/Frontend-Angular%2021-DD0031?logo=angular)](https://angular.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker)](https://www.docker.com/)
 
 **DataTicket** es una plataforma integral para la digitalización y auditoría de gastos, combinando el procesamiento de lenguaje natural y visión artificial (LayoutLMv3) para la extracción automática de datos a partir de tickets y facturas.
