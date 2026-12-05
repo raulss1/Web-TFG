@@ -4,7 +4,6 @@
 
 [![ULPGC](https://img.shields.io/badge/ULPGC-TFG%202025--2026-004B97)](https://www.ulpgc.es/)
 [![Angular](https://img.shields.io/badge/Frontend-Angular%2021-DD0031?logo=angular)](https://angular.dev/)
-[![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker)](https://www.docker.com/)
 [![CI](https://github.com/raulss1/Web-TFG/actions/workflows/ci.yml/badge.svg)](https://github.com/raulss1/Web-TFG/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
